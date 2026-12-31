@@ -22,7 +22,7 @@ from typing import Any
 
 from . import config as cfg
 
-CACHE_SCHEMA_VERSION = 1
+CACHE_SCHEMA_VERSION = 2
 
 _KEY_PATTERNS = [
     re.compile(r"sk-[A-Za-z0-9_\-]{16,}"),
@@ -104,6 +104,9 @@ class LLMClient:
         temperature: float = 0.0,
         timeout_s: float | None = None,
         max_call_tokens: int | None = None,
+        cache_config: str | None = None,
+        cache_repeat: int | None = None,
+        cache_namespace: str | None = None,
     ) -> None:
         self.model = model or cfg.get_model()
         self.mode = (mode or os.environ.get("AGENT_MODE") or "auto").lower()
@@ -114,7 +117,20 @@ class LLMClient:
         self.temperature = temperature
         self.timeout_s = timeout_s or 60.0
         self.max_call_tokens = max_call_tokens
+        # Cache-key context: an explicit config label, repeat index and suite
+        # namespace keep every run's cache entries separate, even when
+        # temperature=0 and the messages are identical.
+        self.cache_config = cache_config
+        self.cache_repeat = cache_repeat
+        self.cache_namespace = cache_namespace
         self._sdk = None
+
+    def cache_context(self) -> dict:
+        return {
+            "config": self.cache_config,
+            "repeat": self.cache_repeat,
+            "namespace": self.cache_namespace,
+        }
 
     # ---- cache helpers ----------------------------------------------------
     def request_key(self, messages: list[dict], tools: list[dict] | None) -> str:
@@ -123,6 +139,9 @@ class LLMClient:
             "temperature": self.temperature,
             "messages": messages,
             "tools": tools or [],
+            "config": self.cache_config,
+            "repeat": self.cache_repeat,
+            "namespace": self.cache_namespace,
         }
         blob = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
         return hashlib.sha256(blob.encode("utf-8")).hexdigest()
@@ -232,6 +251,7 @@ class LLMClient:
                 {
                     "schema_version": CACHE_SCHEMA_VERSION,
                     "key": key,
+                    "cache_context": self.cache_context(),
                     "model_requested": self.model,
                     "model_returned": result.model_returned,
                     "temperature": self.temperature,

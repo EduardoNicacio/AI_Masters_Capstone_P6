@@ -21,6 +21,99 @@ def test_cache_key_is_deterministic_and_input_sensitive(tmp_path):
     assert k1 != c3.request_key(msgs, tools)
 
 
+def test_cache_key_includes_config_repeat_and_namespace(tmp_path):
+    msgs = [{"role": "user", "content": "same request"}]
+    tools = [{"type": "function", "function": {"name": "ping"}}]
+    keys = {}
+    for config in ("guards_on", "ablated"):
+        for repeat in (1, 2, 3):
+            c = LLMClient(
+                model="m",
+                mode="replay",
+                cache_dir=tmp_path / "cache",
+                cache_config=config,
+                cache_repeat=repeat,
+                cache_namespace="phase5_matrix",
+            )
+            keys[(config, repeat)] = c.request_key(msgs, tools)
+    assert len(set(keys.values())) == 6
+    base = LLMClient(model="m", mode="replay", cache_dir=tmp_path / "cache")
+    other_config = LLMClient(
+        model="m", mode="replay", cache_dir=tmp_path / "cache", cache_config="ablated", cache_repeat=1
+    )
+    other_repeat = LLMClient(
+        model="m", mode="replay", cache_dir=tmp_path / "cache", cache_config="guards_on", cache_repeat=2
+    )
+    other_ns = LLMClient(
+        model="m",
+        mode="replay",
+        cache_dir=tmp_path / "cache",
+        cache_config="guards_on",
+        cache_repeat=1,
+        cache_namespace="phase5_matrix",
+    )
+    plain = LLMClient(
+        model="m", mode="replay", cache_dir=tmp_path / "cache", cache_config="guards_on", cache_repeat=1
+    )
+    assert len({base.request_key(msgs, tools), other_config.request_key(msgs, tools), other_repeat.request_key(msgs, tools), other_ns.request_key(msgs, tools), plain.request_key(msgs, tools)}) == 5
+
+
+def test_cache_entry_records_context_and_replay_is_context_specific(tmp_path):
+    class NoNetworkClient(LLMClient):
+        def _live_call(self, messages, tools):
+            return (
+                {
+                    "choices": [
+                        {
+                            "message": {"role": "assistant", "content": None, "tool_calls": []},
+                            "finish_reason": "stop",
+                        }
+                    ],
+                    "usage": {"prompt_tokens": 2, "completion_tokens": 1, "total_tokens": 3},
+                    "model": "m-snapshot",
+                },
+                0,
+            )
+
+    cache = tmp_path / "cache"
+    msgs = [{"role": "user", "content": "hi"}]
+    live = NoNetworkClient(
+        model="m",
+        mode="live",
+        cache_dir=cache,
+        cache_config="guards_on",
+        cache_repeat=2,
+        cache_namespace="phase5_matrix",
+    )
+    live.chat(msgs, None)
+    files = list(cache.glob("*.json"))
+    assert len(files) == 1
+    entry = json.loads(files[0].read_text(encoding="utf-8"))
+    assert entry["cache_context"] == {"config": "guards_on", "repeat": 2, "namespace": "phase5_matrix"}
+    assert entry["schema_version"] == CACHE_SCHEMA_VERSION == 2
+    assert files[0].stem == live.request_key(msgs, None)
+
+    replay = LLMClient(
+        model="m",
+        mode="replay",
+        cache_dir=cache,
+        cache_config="guards_on",
+        cache_repeat=2,
+        cache_namespace="phase5_matrix",
+    )
+    assert replay.chat(msgs, None).replayed is True
+    for wrong in (
+        dict(cache_config="ablated", cache_repeat=2),
+        dict(cache_config="guards_on", cache_repeat=3),
+        dict(cache_config="guards_on", cache_repeat=2, cache_namespace="other"),
+    ):
+        kwargs = {"cache_config": "guards_on", "cache_repeat": 2, "cache_namespace": "phase5_matrix"}
+        kwargs.update(wrong)
+        other = LLMClient(model="m", mode="replay", cache_dir=cache, **kwargs)
+        with pytest.raises(CacheMissError):
+            other.chat(msgs, None)
+
+
 def test_replay_mode_miss_raises_loudly(tmp_path):
     c = LLMClient(model="m", mode="replay", cache_dir=tmp_path / "cache")
     with pytest.raises(CacheMissError, match="no cached response"):

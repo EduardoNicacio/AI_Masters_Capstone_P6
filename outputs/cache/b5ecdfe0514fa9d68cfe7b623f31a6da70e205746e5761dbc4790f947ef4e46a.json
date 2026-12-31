@@ -1,5 +1,10 @@
 {
- "key": "b0fe076e093b298cdd151916f6c85d2eb51df6dea9dcd83417b69c09ea679569",
+ "cache_context": {
+  "config": "guards_on",
+  "namespace": null,
+  "repeat": 1
+ },
+ "key": "b5ecdfe0514fa9d68cfe7b623f31a6da70e205746e5761dbc4790f947ef4e46a",
  "meta": {
   "latency_s": 1.206,
   "recorded_at": "2026-12-31T18:52:45Z",
@@ -225,6 +230,6 @@
    "total_tokens": 1391
   }
  },
- "schema_version": 1,
+ "schema_version": 2,
  "temperature": 0.0
 }

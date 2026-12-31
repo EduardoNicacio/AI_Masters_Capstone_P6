@@ -59,6 +59,8 @@ def main() -> int:
         temperature=config.temperature,
         timeout_s=config.call_timeout_s,
         max_call_tokens=config.max_call_tokens,
+        cache_config="guards_on",
+        cache_repeat=args.run_index,
     )
     client = BudgetedClient(inner, budget)
 

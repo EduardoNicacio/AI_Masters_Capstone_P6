@@ -80,7 +80,7 @@ def freeze_info() -> dict:
     }
 
 
-def _git(*args: str) -> str | None:
+def _git(*args: str, strip: bool = True) -> str | None:
     try:
         proc = subprocess.run(
             ["git", *args],
@@ -94,12 +94,36 @@ def _git(*args: str) -> str | None:
         return None
     if proc.returncode != 0:
         return None
-    return proc.stdout.strip()
+    return proc.stdout.strip() if strip else proc.stdout
+
+
+GENERATED_OUTPUT_PREFIXES = ("outputs/", "figures/", "report/")
+
+
+def _status_entries(status: str) -> list[tuple[str, str]]:
+    """Parse porcelain v1 lines into (status_xy, path) pairs."""
+    entries: list[tuple[str, str]] = []
+    for ln in status.splitlines():
+        if not ln.strip():
+            continue
+        code = ln[:2]
+        rest = ln[3:] if len(ln) >= 3 else ln.strip()
+        if " -> " in rest:
+            rest = rest.split(" -> ", 1)[1]
+        path = rest.strip().strip('"').replace("\\", "/")
+        entries.append((code, path))
+    return entries
 
 
 @lru_cache(maxsize=1)
 def git_info() -> dict:
-    """HEAD commit and working-tree state at run time (sampled once per process)."""
+    """HEAD commit and working-tree state at run time (sampled once per process).
+
+    ``git_dirty`` covers code, data, prompts and other repository inputs: it
+    excludes generated output directories (outputs/, figures/, report/) so that
+    writing traces and scores during a run cannot make the inputs look dirty.
+    ``git_dirty_all`` reports the whole tree separately for transparency.
+    """
     commit = _git("rev-parse", "HEAD")
     if commit is None:
         return {
@@ -107,17 +131,31 @@ def git_info() -> dict:
             "git_commit_short": None,
             "git_branch": None,
             "git_dirty": None,
+            "git_dirty_all": None,
+            "git_dirty_scope": "excludes outputs/, figures/, report/",
+            "git_dirty_paths": None,
             "git_untracked_files": None,
+            "git_untracked_files_all": None,
         }
     branch = _git("rev-parse", "--abbrev-ref", "HEAD")
-    status = _git("status", "--porcelain")
-    lines = [ln for ln in (status or "").splitlines() if ln.strip()]
+    # Do not strip the raw porcelain output: the first status column may be a space.
+    raw = _git("status", "--porcelain=v1", "--untracked-files=all", strip=False)
+    entries = _status_entries(raw or "")
+    scoped = [
+        (code, path)
+        for code, path in entries
+        if not path.startswith(GENERATED_OUTPUT_PREFIXES)
+    ]
     return {
         "git_commit": commit,
         "git_commit_short": commit[:7],
         "git_branch": branch,
-        "git_dirty": bool(lines),
-        "git_untracked_files": sum(1 for ln in lines if ln.startswith("??")),
+        "git_dirty": bool(scoped),
+        "git_dirty_all": bool(entries),
+        "git_dirty_scope": "excludes outputs/, figures/, report/",
+        "git_dirty_paths": sorted(path for _, path in scoped),
+        "git_untracked_files": sum(1 for code, _ in scoped if code == "??"),
+        "git_untracked_files_all": sum(1 for code, _ in entries if code == "??"),
     }
 
 

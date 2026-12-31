@@ -70,6 +70,12 @@ def test_provenance_values_match_files_manifest_and_git():
     assert g["git_commit"] is None or len(g["git_commit"]) == 40
     if g["git_commit"]:
         assert g["git_commit_short"] == g["git_commit"][:7]
+        assert isinstance(g["git_dirty"], bool)
+        assert isinstance(g["git_dirty_all"], bool)
+        assert isinstance(g["git_dirty_paths"], list)
+        assert all(
+            not p.startswith(("outputs/", "figures/", "report/")) for p in g["git_dirty_paths"]
+        )
 
     assert set(REQUIRED_HEADER_FIELDS - {"model"}) <= set(provenance())
 
@@ -163,6 +169,20 @@ def test_session_budget_refuses_call_that_would_cross_the_cap():
         pass
     assert inner.calls == 2  # the refused call never reached the inner client
     assert budget.spent_tokens == 100 and budget.remaining_tokens == 0
+
+
+def test_session_budget_accepts_initial_spent_and_reports_it():
+    budget = SessionTokenBudget(limit_tokens=100, completion_allowance_tokens=10, spent_tokens=40)
+    assert budget.spent_tokens == 40 and budget.remaining_tokens == 60
+    assert budget.to_dict()["spent_tokens"] == 40
+    budget.check_before_call([{"role": "user", "content": "x" * 120}])  # 40 + 10 + 40 <= 100
+    assert budget.record_usage({"total_tokens": 20}) == 20
+    assert budget.spent_tokens == 60 and budget.calls == 1
+    try:
+        SessionTokenBudget(limit_tokens=100, spent_tokens=101)
+        raise AssertionError("spent above the cap must be rejected")
+    except ValueError:
+        pass
 
 
 def test_session_budget_exceeded_propagates_out_of_the_loop(tmp_path):

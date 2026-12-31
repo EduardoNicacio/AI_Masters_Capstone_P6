@@ -35,12 +35,19 @@ def estimate_prompt_tokens(messages: list[dict]) -> int:
 
 
 class SessionTokenBudget:
-    def __init__(self, limit_tokens: int, completion_allowance_tokens: int = 1000) -> None:
+    def __init__(
+        self,
+        limit_tokens: int,
+        completion_allowance_tokens: int = 1000,
+        spent_tokens: int = 0,
+    ) -> None:
         if limit_tokens <= 0:
             raise ValueError("limit_tokens must be positive")
+        if spent_tokens < 0 or spent_tokens > limit_tokens:
+            raise ValueError("spent_tokens must be between 0 and limit_tokens")
         self.limit_tokens = int(limit_tokens)
         self.completion_allowance_tokens = int(completion_allowance_tokens)
-        self.spent_tokens = 0
+        self.spent_tokens = int(spent_tokens)
         self.calls = 0
         self.last_estimate = 0
 

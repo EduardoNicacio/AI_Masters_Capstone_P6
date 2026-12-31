@@ -106,6 +106,7 @@ def run_agent(
     client: LLMClient | None = None,
     run_index: int = 1,
     trace_dir: Path | None = None,
+    cache_namespace: str | None = None,
 ) -> RunResult:
     config = config or cfg.AgentConfig()
     flags = config.guardrails
@@ -120,6 +121,9 @@ def run_agent(
             temperature=config.temperature,
             timeout_s=config.call_timeout_s,
             max_call_tokens=config.max_call_tokens,
+            cache_config=config_label,
+            cache_repeat=run_index,
+            cache_namespace=cache_namespace,
         )
 
     toolbox = ToolBox(scenario_id)

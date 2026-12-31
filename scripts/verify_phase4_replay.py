@@ -50,6 +50,19 @@ client_mod.LLMClient._live_call = _forbid  # type: ignore[method-assign]
 cfg.get_api_key = _forbid  # type: ignore[assignment]
 
 
+GIT_HEADER_FIELDS = (
+    "git_commit",
+    "git_commit_short",
+    "git_branch",
+    "git_dirty",
+    "git_dirty_all",
+    "git_dirty_scope",
+    "git_dirty_paths",
+    "git_untracked_files",
+    "git_untracked_files_all",
+)
+
+
 def _normalise_event(ev: dict) -> dict:
     out = dict(ev)
     out.pop("timestamp", None)
@@ -57,6 +70,11 @@ def _normalise_event(ev: dict) -> dict:
         out.pop("replayed", None)
     if out.get("event_type") == "run_start":
         out.pop("mode", None)
+        # The live Phase 4 traces predate the scoped git fields/commit; the
+        # header's working-tree state naturally describes the current repo,
+        # not the cached model response. Everything else must match.
+        for field in GIT_HEADER_FIELDS:
+            out.pop(field, None)
     return out
 
 
