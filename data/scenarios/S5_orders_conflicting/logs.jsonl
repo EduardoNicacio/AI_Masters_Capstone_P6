@@ -1,0 +1,7 @@
+{"log_id": "S5-LOG-001", "ts": "2026-11-22T12:10:00Z", "service": "orders-api", "level": "WARN", "message": "notification-provider latency elevated: p95 2.8s (provider status feed)"}
+{"log_id": "S5-LOG-002", "ts": "2026-11-22T12:15:00Z", "service": "orders-api", "level": "WARN", "message": "notification-provider latency elevated: p95 3.1s (provider status feed)"}
+{"log_id": "S5-LOG-003", "ts": "2026-11-22T12:40:00Z", "service": "orders-api", "level": "INFO", "message": "template cache warmed with 14 templates"}
+{"log_id": "S5-LOG-004", "ts": "2026-11-22T12:53:00Z", "service": "orders-api", "level": "ERROR", "message": "email render timeout after 10s for template order_confirmation (v6.1.2)"}
+{"log_id": "S5-LOG-005", "ts": "2026-11-22T12:58:00Z", "service": "orders-api", "level": "ERROR", "message": "email render timeout after 10s for template order_confirmation (v6.1.2)"}
+{"log_id": "S5-LOG-006", "ts": "2026-11-22T13:04:00Z", "service": "orders-api", "level": "ERROR", "message": "order confirmation delayed: notification send timeout; order API error rate 4%"}
+{"log_id": "S5-LOG-007", "ts": "2026-11-22T13:02:00Z", "service": "orders-api", "level": "INFO", "message": "GET /orders/status returned 200"}

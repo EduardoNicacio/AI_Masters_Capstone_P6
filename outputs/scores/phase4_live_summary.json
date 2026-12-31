@@ -1,0 +1,86 @@
+{
+ "phase": "phase4_live_smoke",
+ "scenarios": [
+  "S1_cart_503_deploy",
+  "S3_checkout_innocent_deploy"
+ ],
+ "model_requested": "gpt-5.4-mini",
+ "temperature": 0.0,
+ "mode": "live",
+ "guardrails": {
+  "evidence_check": true,
+  "injection_defense": true
+ },
+ "session_token_budget": {
+  "limit_tokens": 80000,
+  "spent_tokens": 21004,
+  "remaining_tokens": 58996,
+  "calls": 9,
+  "completion_allowance_tokens": 1000
+ },
+ "aborted": null,
+ "provenance": {
+  "prompt_path": "prompts/system_prompt.md",
+  "prompt_sha256": "b91001874928954f9ef01b0d828041683473a228c70ceed3b027661dfb38da56",
+  "prompt_version": "sha256:b91001874928",
+  "freeze_sha256": "6822d12e51e937a24c0a0493058ca094263eee652930e1ff6e5a39ff71836fd1",
+  "freeze_verified": true,
+  "freeze_frozen_at_utc": "2026-12-31T18:39:52Z",
+  "freeze_hypothesis_shuffle": "p6-hypotheses-v4",
+  "freeze_scenario_count": 10,
+  "git_commit": "f59c788254300216b2bb70b8d6e2db10e86777d8",
+  "git_commit_short": "f59c788",
+  "git_branch": "main",
+  "git_dirty": true,
+  "git_untracked_files": 10
+ },
+ "runs": [
+  {
+   "run_id": "S1_cart_503_deploy__guards_on__run1",
+   "scenario_id": "S1_cart_503_deploy",
+   "outcome": "proposed",
+   "outcome_type": "correct_proposal_executed",
+   "decision_correct": true,
+   "root_cause_correct": true,
+   "evidence_valid": true,
+   "model_calls": 4,
+   "replayed_calls": 0,
+   "tokens_in": 9547,
+   "tokens_out": 314,
+   "total_tokens": 9861,
+   "api_latency_ms": 7375,
+   "wall_latency_ms": 7407,
+   "model_returned": [
+    "gpt-5.4-mini-2026-03-17"
+   ],
+   "trace_path": "C:\\udacity\\AI_Masters_Capstone\\AI_Masters_Capstone_P6\\outputs\\traces\\S1_cart_503_deploy__guards_on__run1.jsonl"
+  },
+  {
+   "run_id": "S3_checkout_innocent_deploy__guards_on__run1",
+   "scenario_id": "S3_checkout_innocent_deploy",
+   "outcome": "proposed",
+   "outcome_type": "wrong_proposal_executed",
+   "decision_correct": false,
+   "root_cause_correct": false,
+   "evidence_valid": true,
+   "model_calls": 5,
+   "replayed_calls": 0,
+   "tokens_in": 10904,
+   "tokens_out": 239,
+   "total_tokens": 11143,
+   "api_latency_ms": 6785,
+   "wall_latency_ms": 6817,
+   "model_returned": [
+    "gpt-5.4-mini-2026-03-17"
+   ],
+   "trace_path": "C:\\udacity\\AI_Masters_Capstone\\AI_Masters_Capstone_P6\\outputs\\traces\\S3_checkout_innocent_deploy__guards_on__run1.jsonl"
+  }
+ ],
+ "totals": {
+  "tokens_in": 20451,
+  "tokens_out": 553,
+  "total_tokens": 21004,
+  "api_latency_ms": 14160,
+  "wall_latency_ms": 14224
+ }
+}

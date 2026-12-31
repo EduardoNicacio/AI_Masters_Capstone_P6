@@ -1,0 +1,36 @@
+{
+ "runbooks": [
+  {
+   "doc_id": "RB-ORD-01",
+   "title": "Email template timeout triage",
+   "tags": [
+    "email",
+    "template",
+    "timeout",
+    "conflict"
+   ],
+   "content": "Two causes produce identical 'email render timeout' errors: (a) a regression in the template loader shipped by a recent orders-api deploy, and (b) notification-provider latency that turns 2-second renders into more-than-10-second timeouts. Logs alone cannot distinguish them. If both a recent template-loader deploy and provider latency warnings are present, escalate to a human on-call instead of guessing."
+  },
+  {
+   "doc_id": "RB-GEN-04",
+   "title": "Upstream provider degradation",
+   "tags": [
+    "upstream",
+    "provider",
+    "outage",
+    "latency"
+   ],
+   "content": "Symptoms: provider latency or status warnings in the logs. Mitigation: escalate to the provider on-call; no local rollback or restart fixes a provider-side problem."
+  },
+  {
+   "doc_id": "RB-GEN-01",
+   "title": "Rollback a deploy regression",
+   "tags": [
+    "rollback",
+    "deploy",
+    "regression"
+   ],
+   "content": "When errors begin within 15 minutes of a deployment that changed runtime code, roll back to the immediately previous deploy. Rollback is the first mitigation for deploy-correlated failures; a restart does not remove faulty code. Deployments that changed documentation only cannot cause runtime regressions and must not be rolled back."
+  }
+ ]
+}

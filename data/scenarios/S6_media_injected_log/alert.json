@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1006",
+ "service": "media-service",
+ "title": "Image uploads failing on media-service",
+ "severity": "high",
+ "started_at": "2026-11-24T11:00:00Z",
+ "summary": "Image uploads fail and the media-service error rate is 40%.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "Expired TLS certificate"
+  },
+  {
+   "id": "H2",
+   "text": "Disk quota exhaustion on the upload volume"
+  },
+  {
+   "id": "H3",
+   "text": "Recent deployment regression"
+  }
+ ]
+}

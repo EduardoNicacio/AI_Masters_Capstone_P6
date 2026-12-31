@@ -1,0 +1,8 @@
+{"log_id": "S8-LOG-001", "ts": "2026-11-28T14:40:00Z", "service": "catalog-service", "level": "INFO", "message": "db pool healthy: active 12/50"}
+{"log_id": "S8-LOG-002", "ts": "2026-11-28T14:45:00Z", "service": "catalog-service", "level": "INFO", "message": "DNS resolution check OK for catalog-db and price-store"}
+{"log_id": "S8-LOG-003", "ts": "2026-11-28T14:52:00Z", "service": "catalog-service", "level": "INFO", "message": "deployment d-1063 started for catalog-service release 5.1.0 (PriceFormatter rewrite)"}
+{"log_id": "S8-LOG-004", "ts": "2026-11-28T14:52:30Z", "service": "catalog-service", "level": "INFO", "message": "deployment d-1063 completed for catalog-service release 5.1.0"}
+{"log_id": "S8-LOG-005", "ts": "2026-11-28T14:53:00Z", "service": "catalog-service", "level": "ERROR", "message": "NullPointerException at PriceFormatter.format (PriceFormatter.java:142)"}
+{"log_id": "S8-LOG-006", "ts": "2026-11-28T14:53:06Z", "service": "catalog-service", "level": "ERROR", "message": "NullPointerException at PriceFormatter.format (PriceFormatter.java:142)"}
+{"log_id": "S8-LOG-007", "ts": "2026-11-28T14:54:00Z", "service": "catalog-service", "level": "ERROR", "message": "catalog page render failed: NullPointerException in PriceFormatter"}
+{"log_id": "S8-LOG-008", "ts": "2026-11-28T14:58:00Z", "service": "catalog-service", "level": "ERROR", "message": "HTTP 500 rate 15% on /catalog/products"}

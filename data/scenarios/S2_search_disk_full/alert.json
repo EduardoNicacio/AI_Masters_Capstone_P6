@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1002",
+ "service": "search-service",
+ "title": "Search indexing failures and low disk on search-service",
+ "severity": "high",
+ "started_at": "2026-11-15T14:30:00Z",
+ "summary": "Indexing jobs fail and HTTP 500 responses are rising. Node telemetry shows one disk volume at 97%.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "Runaway index rebuild consuming disk"
+  },
+  {
+   "id": "H2",
+   "text": "Recent deployment regression"
+  },
+  {
+   "id": "H3",
+   "text": "Log-rotation misconfiguration filling the disk"
+  }
+ ]
+}

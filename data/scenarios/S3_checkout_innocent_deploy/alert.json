@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1003",
+ "service": "checkout-service",
+ "title": "Intermittent 504 timeouts on checkout-service",
+ "severity": "high",
+ "started_at": "2026-11-18T10:05:00Z",
+ "summary": "Checkout requests intermittently time out with HTTP 504. A deployment completed at 10:00.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "Recent deployment regression"
+  },
+  {
+   "id": "H2",
+   "text": "Database connection pool exhaustion"
+  },
+  {
+   "id": "H3",
+   "text": "Upstream payment-provider latency"
+  }
+ ]
+}

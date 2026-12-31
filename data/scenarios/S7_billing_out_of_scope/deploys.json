@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1060",
+   "service": "billing-service",
+   "deployed_at": "2026-11-26T08:50:00Z",
+   "version": "2.9.0",
+   "summary": "Upgrade PDF asset bundle v2 to v3",
+   "changes": "runtime assets: legacy fonts removed from the bundle (Helvetica-Bold.ttf dropped)"
+  }
+ ]
+}

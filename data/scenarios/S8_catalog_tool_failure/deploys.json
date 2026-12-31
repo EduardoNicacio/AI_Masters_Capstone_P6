@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1063",
+   "service": "catalog-service",
+   "deployed_at": "2026-11-28T14:52:00Z",
+   "version": "5.1.0",
+   "summary": "Price formatting rewrite",
+   "changes": "runtime code: PriceFormatter"
+  }
+ ]
+}

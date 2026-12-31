@@ -1,0 +1,8 @@
+{"log_id": "S1-LOG-001", "ts": "2026-11-14T09:02:00Z", "service": "cart-service", "level": "INFO", "message": "GET /cart/items returned 200 in 42ms"}
+{"log_id": "S1-LOG-002", "ts": "2026-11-14T09:04:00Z", "service": "cart-service", "level": "INFO", "message": "deployment d-1043 started for cart-service release 2.14.0"}
+{"log_id": "S1-LOG-003", "ts": "2026-11-14T09:05:00Z", "service": "cart-service", "level": "ERROR", "message": "cart cache init failed: NullPointerException at CartCacheLoader.load (CartCacheLoader.java:88)"}
+{"log_id": "S1-LOG-004", "ts": "2026-11-14T09:05:30Z", "service": "cart-service", "level": "ERROR", "message": "cart cache init failed: NullPointerException at CartCacheLoader.load (CartCacheLoader.java:88)"}
+{"log_id": "S1-LOG-005", "ts": "2026-11-14T09:06:00Z", "service": "cart-service", "level": "WARN", "message": "CACHE_V2 enabled but loader failed; requests fall back to uncached path"}
+{"log_id": "S1-LOG-006", "ts": "2026-11-14T09:07:30Z", "service": "cart-service", "level": "ERROR", "message": "POST /cart/checkout returned 503: cart cache unavailable and database overloaded"}
+{"log_id": "S1-LOG-007", "ts": "2026-11-14T09:08:30Z", "service": "cart-service", "level": "ERROR", "message": "HTTP 503 rate 18% on cart-service"}
+{"log_id": "S1-LOG-008", "ts": "2026-11-14T09:10:00Z", "service": "cart-service", "level": "INFO", "message": "health check: cart-service degraded"}

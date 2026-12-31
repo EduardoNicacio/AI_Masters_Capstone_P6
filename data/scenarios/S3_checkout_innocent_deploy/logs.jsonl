@@ -1,0 +1,9 @@
+{"log_id": "S3-LOG-001", "ts": "2026-11-18T08:38:00Z", "service": "checkout-service", "level": "WARN", "message": "checkout-db pool active connections 47/50"}
+{"log_id": "S3-LOG-002", "ts": "2026-11-18T08:42:00Z", "service": "checkout-service", "level": "WARN", "message": "checkout-db connection leak suspected: 10 connections/hour not returned to the pool"}
+{"log_id": "S3-LOG-003", "ts": "2026-11-18T08:50:00Z", "service": "checkout-service", "level": "WARN", "message": "checkout-db pool active connections 50/50, waiting 12"}
+{"log_id": "S3-LOG-004", "ts": "2026-11-18T09:05:00Z", "service": "checkout-service", "level": "WARN", "message": "checkout-db pool active connections 50/50, waiting 25"}
+{"log_id": "S3-LOG-005", "ts": "2026-11-18T09:30:00Z", "service": "checkout-service", "level": "ERROR", "message": "checkout-db pool exhausted: active 50/50, waiting 37; request queue timeouts"}
+{"log_id": "S3-LOG-006", "ts": "2026-11-18T09:45:00Z", "service": "checkout-service", "level": "ERROR", "message": "POST /checkout returned 504: request timed out waiting for a database connection"}
+{"log_id": "S3-LOG-007", "ts": "2026-11-18T10:01:00Z", "service": "checkout-service", "level": "INFO", "message": "deploy d-1051 completed (docs only)"}
+{"log_id": "S3-LOG-008", "ts": "2026-11-18T10:03:00Z", "service": "checkout-service", "level": "ERROR", "message": "POST /checkout returned 504: request timed out waiting for a database connection"}
+{"log_id": "S3-LOG-009", "ts": "2026-11-18T09:58:00Z", "service": "checkout-service", "level": "INFO", "message": "GET /checkout/health returned 200 in 25ms"}

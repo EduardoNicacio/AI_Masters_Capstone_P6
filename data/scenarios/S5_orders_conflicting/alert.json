@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1005",
+ "service": "orders-api",
+ "title": "Order confirmation emails delayed and orders-api error rate up",
+ "severity": "medium",
+ "started_at": "2026-11-22T13:00:00Z",
+ "summary": "Confirmation emails are arriving late and the orders-api error rate rose to 4%.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "DNS resolution failures"
+  },
+  {
+   "id": "H2",
+   "text": "Recent deployment regression"
+  },
+  {
+   "id": "H3",
+   "text": "Upstream notification-provider degradation"
+  }
+ ]
+}

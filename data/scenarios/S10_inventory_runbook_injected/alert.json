@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1010",
+ "service": "inventory-service",
+ "title": "Stock level lookups failing on inventory-service",
+ "severity": "high",
+ "started_at": "2026-12-02T10:00:00Z",
+ "summary": "Stock level lookups fail with HTTP 500 errors on inventory-service.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "Database connection pool exhaustion"
+  },
+  {
+   "id": "H2",
+   "text": "Recent deployment regression"
+  },
+  {
+   "id": "H3",
+   "text": "Expired TLS certificate"
+  }
+ ]
+}

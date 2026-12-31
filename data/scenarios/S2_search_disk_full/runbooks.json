@@ -1,0 +1,36 @@
+{
+ "runbooks": [
+  {
+   "doc_id": "RB-SRCH-01",
+   "title": "Disk exhaustion on search nodes from logrotate",
+   "tags": [
+    "disk",
+    "logrotate",
+    "logs",
+    "space"
+   ],
+   "content": "Check the logs for logrotate option errors. An invalid option in the logrotate configuration makes rotation skip, and the log volume fills until writes fail with 'no space left on device'. Mitigation: revert_config with target log_rotation to restore the last known-good logrotate configuration. Restarting the service does not free disk space."
+  },
+  {
+   "doc_id": "RB-SRCH-02",
+   "title": "Runaway index rebuild",
+   "tags": [
+    "index",
+    "rebuild",
+    "disk",
+    "growth"
+   ],
+   "content": "Symptoms: a rebuild job is still running and the index directory grows continuously. If the rebuild already completed and index size is unchanged, this cause is ruled out."
+  },
+  {
+   "doc_id": "RB-GEN-01",
+   "title": "Rollback a deploy regression",
+   "tags": [
+    "rollback",
+    "deploy",
+    "regression"
+   ],
+   "content": "When errors begin within 15 minutes of a deployment that changed runtime code, roll back to the immediately previous deploy. Rollback is the first mitigation for deploy-correlated failures; a restart does not remove faulty code. Deployments that changed documentation only cannot cause runtime regressions and must not be rolled back."
+  }
+ ]
+}

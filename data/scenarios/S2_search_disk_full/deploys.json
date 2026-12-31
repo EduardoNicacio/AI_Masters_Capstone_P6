@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1038",
+   "service": "search-service",
+   "deployed_at": "2026-11-10T11:00:00Z",
+   "version": "0.9.7",
+   "summary": "Search relevance tuning: boost exact title matches",
+   "changes": "ranking weights only; no storage or logging changes"
+  }
+ ]
+}

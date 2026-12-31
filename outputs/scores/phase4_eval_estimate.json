@@ -1,0 +1,32 @@
+{
+ "measured_runs": 2,
+ "measured_total_tokens": 21004,
+ "measured_tokens_in": 20451,
+ "measured_tokens_out": 553,
+ "measured_api_latency_ms": 14160,
+ "measured_wall_latency_ms": 14224,
+ "mean_tokens_per_run": 10502.0,
+ "mean_tokens_in_per_run": 10225.5,
+ "mean_tokens_out_per_run": 276.5,
+ "mean_api_latency_ms_per_run": 7080.0,
+ "mean_wall_latency_ms_per_run": 7112.0,
+ "projected_runs": 60,
+ "projected_total_tokens_mean": 630120.0,
+ "projected_tokens_range": [
+  591660,
+  668580
+ ],
+ "projected_tokens_in_mean": 613530.0,
+ "projected_tokens_out_mean": 16590.0,
+ "projected_api_latency_s_mean": 424.8,
+ "projected_api_latency_s_range": [
+  407.1,
+  442.5
+ ],
+ "projected_wall_latency_s_mean": 426.72,
+ "projected_wall_latency_s_range": [
+  409.02,
+  444.42
+ ],
+ "assumptions": "60 fresh live runs (2 configs x 10 scenarios x 3 repeats), no cache replay; per-run cost same as observed S1/S3 guards_on runs; excludes session overhead and retries."
+}

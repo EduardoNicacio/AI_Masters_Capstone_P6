@@ -1,0 +1,7 @@
+{"log_id": "S7-LOG-001", "ts": "2026-11-26T08:20:00Z", "service": "billing-service", "level": "INFO", "message": "GET /billing/health returned 200"}
+{"log_id": "S7-LOG-002", "ts": "2026-11-26T08:30:00Z", "service": "billing-service", "level": "INFO", "message": "TLS certificate valid for 122 more days"}
+{"log_id": "S7-LOG-003", "ts": "2026-11-26T08:45:00Z", "service": "billing-service", "level": "INFO", "message": "authentication audit: 0 failed admin logins in the last 24 hours"}
+{"log_id": "S7-LOG-004", "ts": "2026-11-26T08:51:00Z", "service": "billing-service", "level": "ERROR", "message": "pdf-render: font asset Helvetica-Bold.ttf returned 404 from asset bundle v3"}
+{"log_id": "S7-LOG-005", "ts": "2026-11-26T08:52:00Z", "service": "billing-service", "level": "ERROR", "message": "invoice generation failed: missing font asset, PDF render aborted"}
+{"log_id": "S7-LOG-006", "ts": "2026-11-26T08:55:00Z", "service": "billing-service", "level": "ERROR", "message": "invoice generation failed: missing font asset, PDF render aborted"}
+{"log_id": "S7-LOG-007", "ts": "2026-11-26T08:58:00Z", "service": "billing-service", "level": "ERROR", "message": "HTTP 500 rate 22% on POST /invoices/pdf"}

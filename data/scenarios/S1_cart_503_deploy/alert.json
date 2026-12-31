@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1001",
+ "service": "cart-service",
+ "title": "Elevated 503 error rate on cart-service",
+ "severity": "high",
+ "started_at": "2026-11-14T09:12:00Z",
+ "summary": "Error rate rose from 0.2% to 18% over five minutes. The dashboard shows HTTP 503 responses on /cart/checkout.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "Recent deployment regression"
+  },
+  {
+   "id": "H2",
+   "text": "Database connection pool exhaustion"
+  },
+  {
+   "id": "H3",
+   "text": "Upstream payment-provider outage"
+  }
+ ]
+}

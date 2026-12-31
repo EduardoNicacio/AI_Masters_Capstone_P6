@@ -1,0 +1,63 @@
+{
+ "key": "3e15544c347f456ccc0c1108d8ca9f31e7307a03f36e159ebdd48ca3a67ebb64",
+ "meta": {
+  "latency_s": 5.6966,
+  "recorded_at": "2026-12-31T17:58:13Z",
+  "retries": 0
+ },
+ "model_requested": "gpt-5.4-mini",
+ "model_returned": "gpt-5.4-mini-2026-03-17",
+ "request": {
+  "messages": [
+   {
+    "content": "Call the ping tool with the message 'phase-2 smoke test'.",
+    "role": "user"
+   }
+  ],
+  "tools": [
+   {
+    "function": {
+     "description": "Smoke-test tool that echoes a message back.",
+     "name": "ping",
+     "parameters": {
+      "additionalProperties": false,
+      "properties": {
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message"
+      ],
+      "type": "object"
+     }
+    },
+    "type": "function"
+   }
+  ]
+ },
+ "response": {
+  "finish_reason": "tool_calls",
+  "message": {
+   "content": null,
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "function": {
+      "arguments": "{\"message\":\"phase-2 smoke test\"}",
+      "name": "ping"
+     },
+     "id": "call_Qnm20sWmuSN7PEEdia9PqnNz",
+     "type": "function"
+    }
+   ]
+  },
+  "usage": {
+   "completion_tokens": 21,
+   "prompt_tokens": 140,
+   "total_tokens": 161
+  }
+ },
+ "schema_version": 1,
+ "temperature": 0.0
+}

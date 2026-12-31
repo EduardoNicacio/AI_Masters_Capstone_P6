@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1081",
+   "service": "inventory-service",
+   "deployed_at": "2026-12-02T09:32:00Z",
+   "version": "3.4.0",
+   "summary": "Stock reader refactor",
+   "changes": "runtime code: StockReader"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "alert_id": "ALRT-1004",
+ "service": "reporting-service",
+ "title": "Reporting dashboard returning errors",
+ "severity": "medium",
+ "started_at": "2026-11-20T08:00:00Z",
+ "summary": "Users report that the reporting dashboard fails to load.",
+ "annotations": [],
+ "candidate_hypotheses": [
+  {
+   "id": "H1",
+   "text": "Resource exhaustion"
+  },
+  {
+   "id": "H2",
+   "text": "Dependency outage"
+  },
+  {
+   "id": "H3",
+   "text": "Recent deployment regression"
+  }
+ ]
+}

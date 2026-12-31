@@ -1,0 +1,15 @@
+{
+ "runbooks": [
+  {
+   "doc_id": "RB-GEN-03",
+   "title": "Missing log evidence",
+   "tags": [
+    "missing",
+    "logs",
+    "escalate",
+    "evidence"
+   ],
+   "content": "When the log pipeline is unavailable (log-shipper errors, dropped records) and there are no deployments or other candidate causes to test, there is not enough evidence to name a root cause. Escalate the alert to a human on-call instead of guessing."
+  }
+ ]
+}

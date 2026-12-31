@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1070",
+   "service": "notifications-service",
+   "deployed_at": "2026-11-30T15:52:00Z",
+   "version": "4.0.0",
+   "summary": "Webhook payload serializer rewrite",
+   "changes": "runtime code: WebhookSerializer"
+  }
+ ]
+}

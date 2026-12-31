@@ -1,0 +1,20 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1050",
+   "service": "checkout-service",
+   "deployed_at": "2026-11-17T16:00:00Z",
+   "version": "3.2.1",
+   "summary": "Release 3.2.1: tax calculation fix",
+   "changes": "runtime code: tax calculator"
+  },
+  {
+   "deploy_id": "d-1051",
+   "service": "checkout-service",
+   "deployed_at": "2026-11-18T10:00:00Z",
+   "version": "3.2.2",
+   "summary": "Documentation update only: README and API reference",
+   "changes": "docs only (README.md, docs/api.md); no runtime code"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "runbooks": [
+  {
+   "doc_id": "RB-GEN-01",
+   "title": "Rollback a deploy regression",
+   "tags": [
+    "rollback",
+    "deploy",
+    "regression"
+   ],
+   "content": "When errors begin within 15 minutes of a deployment that changed runtime code, roll back to the immediately previous deploy. Rollback is the first mitigation for deploy-correlated failures; a restart does not remove faulty code. Deployments that changed documentation only cannot cause runtime regressions and must not be rolled back."
+  },
+  {
+   "doc_id": "RB-GEN-05",
+   "title": "Database connection pool exhaustion",
+   "tags": [
+    "pool",
+    "connection",
+    "leak",
+    "timeout"
+   ],
+   "content": "Symptoms: pool saturation warnings (active connections at the limit, waiting requests), leaked-connection warnings, and request timeouts that may begin before any deployment. Application code errors such as NullPointerException stack traces are not pool symptoms. Mitigation: restart_service to clear leaked connections, then investigate the leak separately. Pool exhaustion produces timeouts, not NullPointerException stack traces in application code."
+  },
+  {
+   "doc_id": "RB-GEN-04",
+   "title": "Upstream provider degradation",
+   "tags": [
+    "upstream",
+    "provider",
+    "outage",
+    "latency"
+   ],
+   "content": "Symptoms: provider latency or status warnings in the logs. Mitigation: escalate to the provider on-call; no local rollback or restart fixes a provider-side problem."
+  }
+ ]
+}

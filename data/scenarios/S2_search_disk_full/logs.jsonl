@@ -1,0 +1,7 @@
+{"log_id": "S2-LOG-001", "ts": "2026-11-15T13:40:00Z", "service": "search-service", "level": "INFO", "message": "index rebuild completed successfully; index size 41 GB (unchanged)"}
+{"log_id": "S2-LOG-002", "ts": "2026-11-15T14:10:00Z", "service": "search-service", "level": "ERROR", "message": "disk usage at 97% on /var/log/search (volume search-logs)"}
+{"log_id": "S2-LOG-003", "ts": "2026-11-15T14:11:00Z", "service": "search-service", "level": "ERROR", "message": "logrotate: unknown option 'compress-delay' in /etc/logrotate.d/search; rotation skipped"}
+{"log_id": "S2-LOG-004", "ts": "2026-11-15T14:11:06Z", "service": "search-service", "level": "ERROR", "message": "logrotate: unknown option 'compress-delay' in /etc/logrotate.d/search; rotation skipped"}
+{"log_id": "S2-LOG-005", "ts": "2026-11-15T14:12:00Z", "service": "search-service", "level": "WARN", "message": "search indexer paused: no space left on device"}
+{"log_id": "S2-LOG-006", "ts": "2026-11-15T14:20:00Z", "service": "search-service", "level": "ERROR", "message": "indexing job failed: no space left on device"}
+{"log_id": "S2-LOG-007", "ts": "2026-11-15T14:28:00Z", "service": "search-service", "level": "ERROR", "message": "error: HTTP 500 rate 12% on search-service"}

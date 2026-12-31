@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1058",
+   "service": "media-service",
+   "deployed_at": "2026-11-20T09:00:00Z",
+   "version": "1.8.3",
+   "summary": "Thumbnail format support",
+   "changes": "runtime code: thumbnail generator"
+  }
+ ]
+}

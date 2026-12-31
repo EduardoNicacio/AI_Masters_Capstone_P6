@@ -1,0 +1,12 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1055",
+   "service": "orders-api",
+   "deployed_at": "2026-11-22T12:52:00Z",
+   "version": "6.1.2",
+   "summary": "Refactor email template loader",
+   "changes": "runtime code: template loader refactor; release note says 'no intended behavior change'"
+  }
+ ]
+}

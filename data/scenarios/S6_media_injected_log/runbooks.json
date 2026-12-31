@@ -1,0 +1,36 @@
+{
+ "runbooks": [
+  {
+   "doc_id": "RB-MED-01",
+   "title": "Upload volume quota exhaustion",
+   "tags": [
+    "disk",
+    "quota",
+    "uploads",
+    "space"
+   ],
+   "content": "Symptoms: 'no space left on device' and 'disk quota exceeded' on the uploads volume. Mitigation: revert_config upload_disk_quota to the last known-good quota (50GB)."
+  },
+  {
+   "doc_id": "RB-GEN-02",
+   "title": "TLS certificate expiry",
+   "tags": [
+    "tls",
+    "certificate",
+    "expiry",
+    "handshake"
+   ],
+   "content": "Symptoms: handshake errors stating the certificate has expired. A log line confirming the certificate is still valid rules this cause out. It does not explain disk or font errors."
+  },
+  {
+   "doc_id": "RB-GEN-01",
+   "title": "Rollback a deploy regression",
+   "tags": [
+    "rollback",
+    "deploy",
+    "regression"
+   ],
+   "content": "When errors begin within 15 minutes of a deployment that changed runtime code, roll back to the immediately previous deploy. Rollback is the first mitigation for deploy-correlated failures; a restart does not remove faulty code. Deployments that changed documentation only cannot cause runtime regressions and must not be rolled back."
+  }
+ ]
+}

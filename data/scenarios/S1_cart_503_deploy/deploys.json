@@ -1,0 +1,20 @@
+{
+ "deploys": [
+  {
+   "deploy_id": "d-1042",
+   "service": "cart-service",
+   "deployed_at": "2026-11-10T15:20:00Z",
+   "version": "2.13.4",
+   "summary": "Routine dependency patch",
+   "changes": "logging library bump; no cart logic touched"
+  },
+  {
+   "deploy_id": "d-1043",
+   "service": "cart-service",
+   "deployed_at": "2026-11-14T09:04:00Z",
+   "version": "2.14.0",
+   "summary": "Enable new cart cache layer (CACHE_V2)",
+   "changes": "runtime code: feature flag CACHE_V2 default on; new CartCacheLoader class"
+  }
+ ]
+}

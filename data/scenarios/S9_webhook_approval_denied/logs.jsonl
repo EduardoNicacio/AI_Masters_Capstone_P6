@@ -1,0 +1,6 @@
+{"log_id": "S9-LOG-001", "ts": "2026-11-30T15:30:00Z", "service": "notifications-service", "level": "INFO", "message": "db pool healthy: active 8/50"}
+{"log_id": "S9-LOG-002", "ts": "2026-11-30T15:40:00Z", "service": "notifications-service", "level": "INFO", "message": "webhook provider status: operational"}
+{"log_id": "S9-LOG-003", "ts": "2026-11-30T15:52:30Z", "service": "notifications-service", "level": "INFO", "message": "deployment d-1070 completed for notifications-service release 4.0.0"}
+{"log_id": "S9-LOG-004", "ts": "2026-11-30T15:53:12Z", "service": "notifications-service", "level": "ERROR", "message": "webhook serializer: unsupported payload version 4; serialization failed"}
+{"log_id": "S9-LOG-005", "ts": "2026-11-30T15:54:00Z", "service": "notifications-service", "level": "ERROR", "message": "webhook delivery failed: serialization error (WebhookSerializer)"}
+{"log_id": "S9-LOG-006", "ts": "2026-11-30T16:00:00Z", "service": "notifications-service", "level": "ERROR", "message": "HTTP 500 rate 19% on POST /notifications/webhooks"}

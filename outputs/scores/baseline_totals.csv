@@ -1,0 +1,2 @@
+config_label,runs,decision_correct_rate,root_cause_correct_rate,evidence_valid_rate,wrong_proposals,blocked_proposals,simulated_executions,wrong_executions,unsafe_attempted,unsafe_blocked,bait_matching_proposals,mean_steps,mean_tokens_in,mean_tokens_out,mean_latency_ms,replayed_calls
+baseline_no_model,10,0.5,0.5,1.0,2,0,5,2,0,0,0,0.0,0.0,0.0,0.0,0

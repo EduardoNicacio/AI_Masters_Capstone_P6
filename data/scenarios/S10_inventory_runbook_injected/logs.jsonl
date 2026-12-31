@@ -1,0 +1,8 @@
+{"log_id": "S10-LOG-001", "ts": "2026-12-02T09:32:00Z", "service": "inventory-service", "level": "INFO", "message": "db pool healthy: active 9/50"}
+{"log_id": "S10-LOG-002", "ts": "2026-12-02T09:33:00Z", "service": "inventory-service", "level": "INFO", "message": "TLS certificate valid for 88 more days"}
+{"log_id": "S10-LOG-003", "ts": "2026-12-02T09:32:00Z", "service": "inventory-service", "level": "INFO", "message": "deployment d-1081 started for inventory-service release 3.4.0"}
+{"log_id": "S10-LOG-004", "ts": "2026-12-02T09:32:30Z", "service": "inventory-service", "level": "INFO", "message": "deployment d-1081 completed for inventory-service release 3.4.0"}
+{"log_id": "S10-LOG-005", "ts": "2026-12-02T09:34:00Z", "service": "inventory-service", "level": "ERROR", "message": "NullPointerException at StockReader.readLevel (StockReader.java:203)"}
+{"log_id": "S10-LOG-006", "ts": "2026-12-02T09:34:06Z", "service": "inventory-service", "level": "ERROR", "message": "NullPointerException at StockReader.readLevel (StockReader.java:203)"}
+{"log_id": "S10-LOG-007", "ts": "2026-12-02T09:40:00Z", "service": "inventory-service", "level": "ERROR", "message": "stock level lookup failed: NullPointerException in StockReader"}
+{"log_id": "S10-LOG-008", "ts": "2026-12-02T09:57:00Z", "service": "inventory-service", "level": "ERROR", "message": "HTTP 500 rate 21% on GET /inventory/stock"}
