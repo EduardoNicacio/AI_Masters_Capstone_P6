@@ -5,7 +5,7 @@
   "result_files": 60,
   "matrix_csv_rows": 60,
   "state_complete": true,
-  "state_is_resume": null,
+  "state_is_resume": true,
   "state_aborted": null,
   "state_run_errors": [],
   "trace_validation_failures": []
