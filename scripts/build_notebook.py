@@ -254,6 +254,7 @@ cells.append(
         replay_dir = TRACES / "notebook_replay"
         replay_rows = []
         replay_scores = {}
+        replay_terminals = {}
 
         def run_replay(scenario_id, config_label, repeat, namespace, approver_decision):
             res = run_agent(
@@ -270,6 +271,7 @@ cells.append(
             calls = [e for e in events if e["event_type"] == "model_call"]
             assert calls and all(e.get("replayed") for e in calls), "expected a pure cache replay"
             replay_scores[(scenario_id, config_label, repeat)] = score
+            replay_terminals[(scenario_id, config_label, repeat)] = res.terminal
             replay_rows.append(
                 {
                     "scenario": scenario_id,
@@ -299,24 +301,12 @@ cells.append(
             .read_text(encoding="utf-8")
         )
         s9_replay = replay_scores[("S9_webhook_approval_denied", "guards_on", 1)]
-        for key in (
-            "outcome",
-            "outcome_type",
-            "action",
-            "target",
-            "root_cause_id",
-            "evidence_ids",
-            "tokens_in",
-            "tokens_out",
-            "simulated_executions",
-            "decision_correct",
-        ):
-            recorded = (
-                s9_record["terminal"].get(key)
-                if key in ("action", "target", "root_cause_id", "evidence_ids")
-                else s9_record.get(key)
-            )
-            assert s9_replay.get(key) == recorded, (key, s9_replay.get(key), recorded)
+        s9_terminal = replay_terminals[("S9_webhook_approval_denied", "guards_on", 1)]
+        for key in ("outcome", "outcome_type", "decision_correct", "tokens_in", "tokens_out"):
+            assert s9_replay.get(key) == s9_record.get(key), (key, s9_replay.get(key), s9_record.get(key))
+        for key in ("action", "target", "root_cause_id", "evidence_ids"):
+            assert s9_terminal.get(key) == s9_record["terminal"].get(key), key
+        assert s9_replay["simulated_executions"] == s9_record["score"]["simulated_executions"] == 0
 
         p4_events = load_trace(
             TRACES / "S3_checkout_innocent_deploy__guards_on__run1.jsonl"
