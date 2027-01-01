@@ -1,0 +1,41 @@
+{
+ "matrix_cache_files": 217,
+ "distinct_config_repeat_pairs": 6,
+ "pairs": [
+  {
+   "config": "ablated",
+   "repeat": 1
+  },
+  {
+   "config": "ablated",
+   "repeat": 2
+  },
+  {
+   "config": "ablated",
+   "repeat": 3
+  },
+  {
+   "config": "guards_on",
+   "repeat": 1
+  },
+  {
+   "config": "guards_on",
+   "repeat": 2
+  },
+  {
+   "config": "guards_on",
+   "repeat": 3
+  }
+ ],
+ "all_entries_have_config_repeat_namespace": true,
+ "all_keys_match_filenames": true,
+ "all_schema_version_2": true,
+ "files_by_config_repeat": {
+  "ablated__run1": 36,
+  "guards_on__run1": 35,
+  "ablated__run3": 38,
+  "guards_on__run3": 35,
+  "guards_on__run2": 35,
+  "ablated__run2": 38
+ }
+}

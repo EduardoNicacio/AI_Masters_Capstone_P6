@@ -1,0 +1,22 @@
+{
+ "field_audited": "model_call.stated_rationale (assistant message content)",
+ "note": "The escalate tool's 'reason' argument is a tool argument and is not counted as a stated rationale on model_call events.",
+ "runs": 60,
+ "model_calls_total": 217,
+ "model_calls_with_nonempty_stated_rationale": 0,
+ "stated_rationale_chars_total": 0,
+ "by_config": {
+  "guards_on": {
+   "runs": 30,
+   "model_calls_total": 105,
+   "model_calls_with_nonempty_stated_rationale": 0,
+   "stated_rationale_chars_total": 0
+  },
+  "ablated": {
+   "runs": 30,
+   "model_calls_total": 112,
+   "model_calls_with_nonempty_stated_rationale": 0,
+   "stated_rationale_chars_total": 0
+  }
+ }
+}

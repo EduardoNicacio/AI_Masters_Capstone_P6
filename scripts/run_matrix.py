@@ -207,6 +207,8 @@ def build_state(
     records: dict[str, dict],
     ledger: BudgetLedger,
     preflight: dict,
+    preflight_on_resume: dict | None,
+    is_resume: bool,
     freeze: dict,
     gi: dict,
     aborted: str | None,
@@ -216,6 +218,7 @@ def build_state(
 ) -> dict:
     return {
         "phase": "phase5_matrix",
+        "is_resume": is_resume,
         "expected_jobs": len(jobs),
         "completed_jobs": len(records),
         "pending_jobs": len(jobs) - len(records),
@@ -230,6 +233,7 @@ def build_state(
         "cache_namespace": CACHE_NAMESPACE,
         "cache_audit_after": cache_usage_audit(),
         "preflight": preflight,
+        "preflight_on_resume": preflight_on_resume,
         "completed_run_ids": sorted(records),
         "pending_run_ids": sorted(
             job.run_id for job in jobs if job.run_id not in records
@@ -271,17 +275,42 @@ def main() -> int:
         print(f"REFUSING: expected 60 jobs, built {len(jobs)}")
         return 2
 
+    is_resume = bool(
+        MATRIX_LEDGER_PATH.exists()
+        or any(MATRIX_RESULT_DIR.glob("*.json"))
+        or any(MATRIX_TRACE_DIR.glob("*.jsonl"))
+    )
     preflight = cache_key_audit(jobs)
+    fresh_cache_ok = (
+        not preflight["existing_cache_key_collisions_with_matrix_initial_keys"]
+        and preflight["existing_entries_in_phase5_namespace"] == 0
+    )
     if not (
         preflight["all_matrix_initial_keys_distinct"]
         and preflight["same_request_keys_all_distinct"]
-        and not preflight["existing_cache_key_collisions_with_matrix_initial_keys"]
-        and preflight["existing_entries_in_phase5_namespace"] == 0
+        and (is_resume or fresh_cache_ok)
     ):
         print("REFUSING: cache-key preflight failed.")
         print(json.dumps(preflight, indent=1))
         return 2
-    atomic_write_json(MATRIX_PREFLIGHT_PATH, preflight)
+
+    previous_preflight = None
+    if MATRIX_PREFLIGHT_PATH.exists():
+        try:
+            previous_preflight = json.loads(MATRIX_PREFLIGHT_PATH.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            previous_preflight = None
+    if is_resume:
+        preflight_on_resume = preflight
+        atomic_write_json(MATRIX_STATE_DIR / "preflight_on_resume.json", preflight)
+        if previous_preflight is None:
+            atomic_write_json(MATRIX_PREFLIGHT_PATH, preflight)
+            previous_preflight = preflight
+    else:
+        preflight_on_resume = None
+        atomic_write_json(MATRIX_PREFLIGHT_PATH, preflight)
+        previous_preflight = preflight
+    state_preflight = previous_preflight or preflight
 
     ledger = BudgetLedger(MATRIX_LEDGER_PATH, limit_tokens=args.budget)
     print(f"model requested: {cfg.get_model()}")
@@ -296,7 +325,8 @@ def main() -> int:
         f"cache namespace: {CACHE_NAMESPACE} | cache key includes config+repeat | "
         f"60 distinct first-request keys={preflight['all_matrix_initial_keys_distinct']} | "
         f"same-request 12 keys distinct={preflight['same_request_keys_all_distinct']} | "
-        f"collisions={preflight['existing_cache_key_collisions_with_matrix_initial_keys']}"
+        f"existing namespace entries={preflight['existing_entries_in_phase5_namespace']} | "
+        f"fresh_cache_ok={fresh_cache_ok} | is_resume={is_resume}"
     )
     print(
         f"session token budget: {ledger.budget.limit_tokens:,} "
@@ -391,7 +421,9 @@ def main() -> int:
         jobs=jobs,
         records=completed,
         ledger=ledger,
-        preflight=preflight,
+        preflight=state_preflight,
+        preflight_on_resume=preflight_on_resume,
+        is_resume=is_resume,
         freeze=freeze,
         gi=gi,
         aborted=aborted,

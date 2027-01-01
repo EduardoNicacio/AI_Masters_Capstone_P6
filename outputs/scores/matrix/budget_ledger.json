@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "limit_tokens": 800000,
+ "completion_allowance_tokens": 1000,
+ "spent_tokens": 440397,
+ "calls": 217,
+ "remaining_tokens": 359603,
+ "updated_at_utc": "2026-12-31T19:49:44Z"
+}

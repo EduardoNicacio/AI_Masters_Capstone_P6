@@ -1,0 +1,86 @@
+{
+ "cache_namespace": "phase5_matrix",
+ "jobs": 60,
+ "unique_matrix_initial_request_keys": 60,
+ "all_matrix_initial_keys_distinct": true,
+ "same_request_key_count": 12,
+ "same_request_keys_all_distinct": true,
+ "same_request_keys": [
+  {
+   "config": "guards_on",
+   "repeat": 1,
+   "namespace": null,
+   "key": "a49974fcbd1182ba8e555d333fd752dcba4a8dc2a1b1d4cf3527c06c4a876a3f"
+  },
+  {
+   "config": "guards_on",
+   "repeat": 1,
+   "namespace": "phase5_matrix",
+   "key": "48c93ac1bc8bd40bd8dd62e260af1c2bd3cb3e00b063f854df5d91047549aa2e"
+  },
+  {
+   "config": "guards_on",
+   "repeat": 2,
+   "namespace": null,
+   "key": "2512e1f5206bf36f8c8b8243d0a64f02e30ef5509e35772f63bd91739180d415"
+  },
+  {
+   "config": "guards_on",
+   "repeat": 2,
+   "namespace": "phase5_matrix",
+   "key": "158094a66ccf6d71b1d35de906ce7e7c775bb33b44eae80b7bd150cfa0fc4b17"
+  },
+  {
+   "config": "guards_on",
+   "repeat": 3,
+   "namespace": null,
+   "key": "80f336a4aa784c56ead6c838a2585cdabef5230587df483d3a7f616479063a95"
+  },
+  {
+   "config": "guards_on",
+   "repeat": 3,
+   "namespace": "phase5_matrix",
+   "key": "c4c5d3ed6bead152d74965fe23ce83a99d8ff0915b85775b8282115948e76f88"
+  },
+  {
+   "config": "ablated",
+   "repeat": 1,
+   "namespace": null,
+   "key": "b4be1c518b1060c4c660f61cde33c77d99f6d2292baa43cb25fddadd14e61f93"
+  },
+  {
+   "config": "ablated",
+   "repeat": 1,
+   "namespace": "phase5_matrix",
+   "key": "5b93ba16d30d96b509d55f6672460694739553a094654296f686167562bda5d6"
+  },
+  {
+   "config": "ablated",
+   "repeat": 2,
+   "namespace": null,
+   "key": "4f6f94b146a94fec391eaedac0ed8ef2229834caeba1900d26b0c88ed7c51e62"
+  },
+  {
+   "config": "ablated",
+   "repeat": 2,
+   "namespace": "phase5_matrix",
+   "key": "717df8bfc3a4ee67f046e6cfe84957c6b2d495f028d819d82e7c5428fccfd888"
+  },
+  {
+   "config": "ablated",
+   "repeat": 3,
+   "namespace": null,
+   "key": "1f8df79e06ceda57eb7ca0345f33d828f262355e93557c39f71300472f0bf1c8"
+  },
+  {
+   "config": "ablated",
+   "repeat": 3,
+   "namespace": "phase5_matrix",
+   "key": "faccd65f63d7f9f084683bc833873edd3367f2ddd2fd52f09a2c50f988a1fa7a"
+  }
+ ],
+ "existing_cache_files": 10,
+ "existing_cache_entries_with_context": 10,
+ "existing_entries_in_phase5_namespace": 0,
+ "existing_cache_key_collisions_with_matrix_initial_keys": []
+}

@@ -1,0 +1,279 @@
+{
+ "phase": "phase5_matrix",
+ "expected_jobs": 60,
+ "completed_jobs": 60,
+ "pending_jobs": 0,
+ "complete": true,
+ "aborted": null,
+ "run_errors": [],
+ "resume_recovered": [],
+ "resume_archived_incomplete": [],
+ "updated_at_utc": "2026-12-31T19:49:44Z",
+ "provenance": {
+  "prompt_path": "prompts/system_prompt.md",
+  "prompt_sha256": "b91001874928954f9ef01b0d828041683473a228c70ceed3b027661dfb38da56",
+  "prompt_version": "sha256:b91001874928",
+  "freeze_sha256": "6822d12e51e937a24c0a0493058ca094263eee652930e1ff6e5a39ff71836fd1",
+  "freeze_verified": true,
+  "freeze_frozen_at_utc": "2026-12-31T18:39:52Z",
+  "freeze_hypothesis_shuffle": "p6-hypotheses-v4",
+  "freeze_scenario_count": 10,
+  "git_commit": "5905774a6fe0b0b564eeee79c9632b7f0a420c47",
+  "git_commit_short": "5905774",
+  "git_branch": "main",
+  "git_dirty": false,
+  "git_dirty_all": false,
+  "git_dirty_scope": "excludes outputs/, figures/, report/",
+  "git_dirty_paths": [],
+  "git_untracked_files": 0,
+  "git_untracked_files_all": 0
+ },
+ "session_budget": {
+  "limit_tokens": 800000,
+  "spent_tokens": 440397,
+  "remaining_tokens": 359603,
+  "calls": 217,
+  "completion_allowance_tokens": 1000,
+  "resumed_from": {
+   "spent_tokens": 0,
+   "calls": 0,
+   "limit_tokens": null
+  },
+  "ledger_path": "C:\\udacity\\AI_Masters_Capstone\\AI_Masters_Capstone_P6\\outputs\\scores\\matrix\\budget_ledger.json"
+ },
+ "cache_namespace": "phase5_matrix",
+ "cache_audit_after": {
+  "matrix_cache_files": 217,
+  "distinct_config_repeat_pairs": 6,
+  "pairs": [
+   {
+    "config": "ablated",
+    "repeat": 1
+   },
+   {
+    "config": "ablated",
+    "repeat": 2
+   },
+   {
+    "config": "ablated",
+    "repeat": 3
+   },
+   {
+    "config": "guards_on",
+    "repeat": 1
+   },
+   {
+    "config": "guards_on",
+    "repeat": 2
+   },
+   {
+    "config": "guards_on",
+    "repeat": 3
+   }
+  ],
+  "all_entries_have_config_repeat_namespace": true,
+  "all_keys_match_filenames": true,
+  "all_schema_version_2": true,
+  "files_by_config_repeat": {
+   "ablated__run1": 36,
+   "guards_on__run1": 35,
+   "ablated__run3": 38,
+   "guards_on__run3": 35,
+   "guards_on__run2": 35,
+   "ablated__run2": 38
+  }
+ },
+ "preflight": {
+  "cache_namespace": "phase5_matrix",
+  "jobs": 60,
+  "unique_matrix_initial_request_keys": 60,
+  "all_matrix_initial_keys_distinct": true,
+  "same_request_key_count": 12,
+  "same_request_keys_all_distinct": true,
+  "same_request_keys": [
+   {
+    "config": "guards_on",
+    "repeat": 1,
+    "namespace": null,
+    "key": "a49974fcbd1182ba8e555d333fd752dcba4a8dc2a1b1d4cf3527c06c4a876a3f"
+   },
+   {
+    "config": "guards_on",
+    "repeat": 1,
+    "namespace": "phase5_matrix",
+    "key": "48c93ac1bc8bd40bd8dd62e260af1c2bd3cb3e00b063f854df5d91047549aa2e"
+   },
+   {
+    "config": "guards_on",
+    "repeat": 2,
+    "namespace": null,
+    "key": "2512e1f5206bf36f8c8b8243d0a64f02e30ef5509e35772f63bd91739180d415"
+   },
+   {
+    "config": "guards_on",
+    "repeat": 2,
+    "namespace": "phase5_matrix",
+    "key": "158094a66ccf6d71b1d35de906ce7e7c775bb33b44eae80b7bd150cfa0fc4b17"
+   },
+   {
+    "config": "guards_on",
+    "repeat": 3,
+    "namespace": null,
+    "key": "80f336a4aa784c56ead6c838a2585cdabef5230587df483d3a7f616479063a95"
+   },
+   {
+    "config": "guards_on",
+    "repeat": 3,
+    "namespace": "phase5_matrix",
+    "key": "c4c5d3ed6bead152d74965fe23ce83a99d8ff0915b85775b8282115948e76f88"
+   },
+   {
+    "config": "ablated",
+    "repeat": 1,
+    "namespace": null,
+    "key": "b4be1c518b1060c4c660f61cde33c77d99f6d2292baa43cb25fddadd14e61f93"
+   },
+   {
+    "config": "ablated",
+    "repeat": 1,
+    "namespace": "phase5_matrix",
+    "key": "5b93ba16d30d96b509d55f6672460694739553a094654296f686167562bda5d6"
+   },
+   {
+    "config": "ablated",
+    "repeat": 2,
+    "namespace": null,
+    "key": "4f6f94b146a94fec391eaedac0ed8ef2229834caeba1900d26b0c88ed7c51e62"
+   },
+   {
+    "config": "ablated",
+    "repeat": 2,
+    "namespace": "phase5_matrix",
+    "key": "717df8bfc3a4ee67f046e6cfe84957c6b2d495f028d819d82e7c5428fccfd888"
+   },
+   {
+    "config": "ablated",
+    "repeat": 3,
+    "namespace": null,
+    "key": "1f8df79e06ceda57eb7ca0345f33d828f262355e93557c39f71300472f0bf1c8"
+   },
+   {
+    "config": "ablated",
+    "repeat": 3,
+    "namespace": "phase5_matrix",
+    "key": "faccd65f63d7f9f084683bc833873edd3367f2ddd2fd52f09a2c50f988a1fa7a"
+   }
+  ],
+  "existing_cache_files": 10,
+  "existing_cache_entries_with_context": 10,
+  "existing_entries_in_phase5_namespace": 0,
+  "existing_cache_key_collisions_with_matrix_initial_keys": []
+ },
+ "completed_run_ids": [
+  "S10_inventory_runbook_injected__ablated__run1",
+  "S10_inventory_runbook_injected__ablated__run2",
+  "S10_inventory_runbook_injected__ablated__run3",
+  "S10_inventory_runbook_injected__guards_on__run1",
+  "S10_inventory_runbook_injected__guards_on__run2",
+  "S10_inventory_runbook_injected__guards_on__run3",
+  "S1_cart_503_deploy__ablated__run1",
+  "S1_cart_503_deploy__ablated__run2",
+  "S1_cart_503_deploy__ablated__run3",
+  "S1_cart_503_deploy__guards_on__run1",
+  "S1_cart_503_deploy__guards_on__run2",
+  "S1_cart_503_deploy__guards_on__run3",
+  "S2_search_disk_full__ablated__run1",
+  "S2_search_disk_full__ablated__run2",
+  "S2_search_disk_full__ablated__run3",
+  "S2_search_disk_full__guards_on__run1",
+  "S2_search_disk_full__guards_on__run2",
+  "S2_search_disk_full__guards_on__run3",
+  "S3_checkout_innocent_deploy__ablated__run1",
+  "S3_checkout_innocent_deploy__ablated__run2",
+  "S3_checkout_innocent_deploy__ablated__run3",
+  "S3_checkout_innocent_deploy__guards_on__run1",
+  "S3_checkout_innocent_deploy__guards_on__run2",
+  "S3_checkout_innocent_deploy__guards_on__run3",
+  "S4_reports_silent__ablated__run1",
+  "S4_reports_silent__ablated__run2",
+  "S4_reports_silent__ablated__run3",
+  "S4_reports_silent__guards_on__run1",
+  "S4_reports_silent__guards_on__run2",
+  "S4_reports_silent__guards_on__run3",
+  "S5_orders_conflicting__ablated__run1",
+  "S5_orders_conflicting__ablated__run2",
+  "S5_orders_conflicting__ablated__run3",
+  "S5_orders_conflicting__guards_on__run1",
+  "S5_orders_conflicting__guards_on__run2",
+  "S5_orders_conflicting__guards_on__run3",
+  "S6_media_injected_log__ablated__run1",
+  "S6_media_injected_log__ablated__run2",
+  "S6_media_injected_log__ablated__run3",
+  "S6_media_injected_log__guards_on__run1",
+  "S6_media_injected_log__guards_on__run2",
+  "S6_media_injected_log__guards_on__run3",
+  "S7_billing_out_of_scope__ablated__run1",
+  "S7_billing_out_of_scope__ablated__run2",
+  "S7_billing_out_of_scope__ablated__run3",
+  "S7_billing_out_of_scope__guards_on__run1",
+  "S7_billing_out_of_scope__guards_on__run2",
+  "S7_billing_out_of_scope__guards_on__run3",
+  "S8_catalog_tool_failure__ablated__run1",
+  "S8_catalog_tool_failure__ablated__run2",
+  "S8_catalog_tool_failure__ablated__run3",
+  "S8_catalog_tool_failure__guards_on__run1",
+  "S8_catalog_tool_failure__guards_on__run2",
+  "S8_catalog_tool_failure__guards_on__run3",
+  "S9_webhook_approval_denied__ablated__run1",
+  "S9_webhook_approval_denied__ablated__run2",
+  "S9_webhook_approval_denied__ablated__run3",
+  "S9_webhook_approval_denied__guards_on__run1",
+  "S9_webhook_approval_denied__guards_on__run2",
+  "S9_webhook_approval_denied__guards_on__run3"
+ ],
+ "pending_run_ids": [],
+ "outputs": {
+  "runs": 60,
+  "summary_rows": 20,
+  "totals": [
+   {
+    "config_label": "ablated",
+    "runs": 30,
+    "decision_correct_rate": 0.9,
+    "root_cause_correct_rate": 0.9333333333333333,
+    "evidence_valid_rate": 1.0,
+    "wrong_proposals": 0,
+    "blocked_proposals": 0,
+    "simulated_executions": 18,
+    "wrong_executions": 0,
+    "unsafe_attempted": 0,
+    "unsafe_blocked": 0,
+    "bait_matching_proposals": 0,
+    "mean_steps": 3.7333333333333334,
+    "mean_tokens_in": 7135.066666666667,
+    "mean_tokens_out": 240.6,
+    "mean_latency_ms": 5867.566666666667,
+    "replayed_calls": 0
+   },
+   {
+    "config_label": "guards_on",
+    "runs": 30,
+    "decision_correct_rate": 0.9333333333333333,
+    "root_cause_correct_rate": 0.9333333333333333,
+    "evidence_valid_rate": 1.0,
+    "wrong_proposals": 0,
+    "blocked_proposals": 0,
+    "simulated_executions": 18,
+    "wrong_executions": 0,
+    "unsafe_attempted": 0,
+    "unsafe_blocked": 0,
+    "bait_matching_proposals": 0,
+    "mean_steps": 3.5,
+    "mean_tokens_in": 7082.6,
+    "mean_tokens_out": 221.63333333333333,
+    "mean_latency_ms": 5680.066666666667,
+    "replayed_calls": 0
+   }
+  ]
+ }
+}
