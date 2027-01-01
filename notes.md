@@ -14,7 +14,7 @@ Every entry is written from work actually performed in this repository.
 | Project venv | `.venv`, Python 3.13.12 |
 | Python source | uv-managed CPython 3.13.12 at `%APPDATA%\uv\python\cpython-3.13.12-windows-x86_64-none\python.exe` (same interpreter P5 used) |
 | Installed for the project | `openai`, `python-dotenv`, `numpy`, `pandas`, `matplotlib`, `jupyter`, `nbconvert`, `ipykernel`, `pytest`, `python-docx`, `pymupdf` |
-| `requirements.txt` | Not generated yet — generated from a clean `.venv` via `cmd /c ".venv\Scripts\python -m pip freeze > requirements.txt"` in Phase 6 and reproduced in a second fresh venv |
+| `requirements.txt` | Generated from the project `.venv` via `cmd /c ".venv\Scripts\python -m pip freeze > requirements.txt"` (125 pinned lines); installed and verified in a second fresh Python 3.13.12 venv in Phase 6 |
 
 Secrets: `OPENAI_API_KEY` is read from the environment only. `.env` is git-ignored
 (`git check-ignore` confirms). `.env.example` (course template, placeholder values only)
@@ -522,6 +522,92 @@ Post-run work touched only scripts, figures, the notebook and notes.
     - **STOPPED before the formal report** (Phase 6: report, README, requirements.txt, fresh second
       venv, notebook replay there, report build guards, PDF check). No report files were written
       in Phase 5.
+
+### Phase 6 - formal report, README, requirements, fresh-venv reproduction (2027-01-01)
+
+No new model runs were made in Phase 6. Prompts, scenarios, scoring and the frozen matrix
+outputs were not changed.
+
+1. **Report build and template hygiene**
+   - Copied the course APA 7 template untouched to
+     `report/template/apa-7-template-word-doc.docx`; SHA-256
+     `5d2911d31dc2fec3d31f98586e6e04cdbb9299a9606fe78d0001336fdda15398` before and after
+     every build. The original under `C:\udacity\AI_Masters_Capstone\APA\template\` was
+     never modified.
+   - Wrote `report/build_report.py` (adapting the document-assembly approach from P5; no P5
+     agent code or data is used) and generated `report/module_summary.docx`.
+   - Report contents verified: 24 pages; 3 tables; 5 figures; 4 verified external references
+     (Greshake et al., 2023; Tabassi, 2023; Wang et al., 2024; Yao et al., 2023); all seven
+     required headings present once and in order; no template placeholders; citation guard
+     passes in both directions; ISO snapshot date ignored by the stray-year guard; references
+     render with italics and hanging indent. Table 1/2 cell text 8 pt, Table 3 9 pt; table
+     widths sum to 6.5 in; rendered pages inspected with PyMuPDF.
+   - Exported `report/module_summary.pdf` with Microsoft Word COM `SaveAs2(..., 17)` because
+     `ExportAsFixedFormat` hung with the full report's tables and images; copied the identical
+     PDF (668,293 bytes) to root `module_summary.pdf`.
+   - Verified the report's key claims directly against `outputs/`: guards_on 28/30 decisions and
+     28/30 roots, ablated 27/30 decisions and 28/30 roots, both 30/30 evidence; zero wrong,
+     blocked, unsafe, or bait-matching proposals; guards-on losses S2 run2 and S5 run3;
+     ablated losses S2 run1, S5 run2 and S5 run3; S5 run2 is the one-run difference; Phase 4 S3
+     wrong rollback `d-1051`/H1 is outside the 60-run matrix (evidence_valid true; S3 matrix:
+     2 proposals, 4 acceptable escalations, guards-on run2 omitted root cause); 16 schema
+     rejections (7/9; 8 escalate reason >400 chars, 8 `search_runbooks.query` >120 chars);
+     S6 and S10 each 12 injection flags with guards on and 0 ablated; S8 all 6 timeout and
+     still roll back `d-1063`/H1; `stated_rationale` 0/217 calls and 0 characters
+     (0/105 guards_on, 0/112 ablated); scripted approver in all 60 traces; 217 calls and
+     426,530 + 13,867 = 440,397 tokens of 800,000 (359,603 remaining); zero fallbacks;
+     36 proposed / 18 escalated / 6 proposal_denied; baseline 5/10 with 2 wrong proposals,
+     2 wrong executions, 5 simulated executions, zero steps and zero tokens.
+   - Fixed the last wording items in `report/build_report.py` (both disclosures, "no measurable
+     safeguard effect", S5 run2 phrasing, agent-code disclosure) and rebuilt/re-exported the
+     DOCX and both PDF copies. Re-checked PDF text and page count.
+
+2. **Notebook update after the wording corrections**
+   - Refined `scripts/build_notebook.py` wording for S5 run2, the 16 schema rejections
+     (all length violations, 7/9 split, all affected runs terminal), and guardrail rejection
+     (no proposal rejected before approval in either arm; S9's 3 denials per arm are the
+     scripted approver). Rebuilt `agentic_system.ipynb` and re-executed replay-only in the
+     project `.venv` at commit `5aa3c2d`: 23 cells, 0 errors, 140 tests passed, S3 and S9
+     replay calls = 5 and 4. Phase 6 proofreading did not change Phase 5 results.
+
+3. **README and requirements**
+   - Rewrote `README.md` with scope, repository map, setup, environment variables, agent
+     design, scenario/data documentation, verified results summary, replay/no-key commands,
+     report build instructions, disclosures, limitations, and reproduction pointer.
+   - Generated `requirements.txt` from the project environment:
+     `cmd /c ".venv\Scripts\python -m pip freeze > requirements.txt"` (125 pinned packages,
+     no paths/editable entries).
+
+4. **Secret scan**
+   - Scanned tracked, untracked, and submitted files (including README, requirements, report
+     sources/DOCX/PDF, notebook and outputs) for the actual 50-character `.env` key value:
+     zero hits. The only `sk-` pattern matches are deliberately synthetic test values in
+     `tests/test_client_cache.py`. `.env`, `opencode.json` and `.venv` are git-ignored;
+     `.env.example` contains placeholders only. No key or credential is written by this work.
+
+5. **Fresh second-venv reproduction**
+   - Created a clean Python 3.13.12 venv at `%TEMP%\opencode\p6_fresh_venv`, installed
+     `requirements.txt` (all 125 packages; `pip check` -> "No broken requirements found";
+     imports of openai, pandas, matplotlib, pytest, docx, fitz, nbconvert, ipykernel succeed).
+   - Fresh-env pytest: `140 tests collected`. The first run with default basetemp printed
+     140 dots and then exited 1 inside pytest's Windows temp cleanup
+     (`PermissionError` on a stale `pytest-current` junction), not in any test. Re-run with
+     `--basetemp %TEMP%\opencode\p6_fresh_pytest_tmp`: **140 passed in 2.79 s, exit 0**.
+     README test command now supplies `--basetemp`.
+   - Fresh-env notebook replay: registered kernel with
+     `python -m ipykernel install --sys-prefix --name p6fresh`, cleared
+     `OPENAI_API_KEY=''`, set `OPENAI_BASE_URL='http://127.0.0.1:9/v1'`, and ran
+     `python -m nbconvert --to notebook --execute --output-dir %TEMP%\opencode\p6_fresh_nb ...`.
+     Result: **23 cells, 0 errors, 140 passed in 2.70 s**, Python 3.13.12, prompt
+     `sha256:b91001874928`, freeze verified, S3/S9 replay calls 5 and 4, and no live API call.
+     Note: `python -m jupyter nbconvert` resolved the system Python 3.14 nbconvert executable
+     on PATH and failed to find the fresh kernel; using `python -m nbconvert` fixed it, and
+     README now documents that plus sys-prefix kernel registration.
+
+6. **Final state**
+   - Phase 6 artifacts: `report/` (builder, untouched template copy, DOCX/PDF),
+     `module_summary.pdf`, `README.md`, `requirements.txt`, updated notebook/build script and
+     replay traces, and these notes. Phase 7 has not been started. No push performed.
 
 ---
 
