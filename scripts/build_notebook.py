@@ -201,8 +201,21 @@ cells.append(
 cells.append(
     code(
         """
+        import tempfile
+
+        basetemp = tempfile.mkdtemp(prefix="p6_notebook_pytest_")
         proc = subprocess.run(
-            [sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:cacheprovider"],
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "tests",
+                "-q",
+                "-p",
+                "no:cacheprovider",
+                "--basetemp",
+                basetemp,
+            ],
             cwd=ROOT,
             capture_output=True,
             text=True,
