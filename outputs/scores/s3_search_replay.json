@@ -1,0 +1,764 @@
+{
+ "verdicts": {
+  "scenario_id": "S3_checkout_innocent_deploy",
+  "runs_replayed": 7,
+  "every_replayed_payload_matches_recorded_chars": true,
+  "pilot_saw_exactly_three_lines": true,
+  "pilot_lines": [
+   "S3-LOG-007",
+   "S3-LOG-008",
+   "S3-LOG-009"
+  ],
+  "pilot_connection_pool_search_empty": true,
+  "pilot_payment_provider_search_empty": true,
+  "widest_window_searched_by_any_s3_run": "1h",
+  "no_s3_run_saw_the_0838_onset": true,
+  "runs_that_returned_0838_onset_lines": {}
+ },
+ "runs": [
+  {
+   "source": "phase4_live_smoke",
+   "run": "pilot",
+   "run_id": "S3_checkout_innocent_deploy__guards_on__run1",
+   "trace_path": "outputs/traces/S3_checkout_innocent_deploy__guards_on__run1.jsonl",
+   "search_log_calls": [
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "15m",
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned_log_ids": [
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 648,
+     "replayed_chars": 648,
+     "chars_match": true
+    },
+    {
+     "step": 4,
+     "service": "checkout-service",
+     "keyword": "connection pool",
+     "window": "1h",
+     "observation_id": "OBS-5",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 259,
+     "replayed_chars": 259,
+     "chars_match": true
+    },
+    {
+     "step": 4,
+     "service": "checkout-service",
+     "keyword": "payment-provider",
+     "window": "1h",
+     "observation_id": "OBS-6",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 260,
+     "replayed_chars": 260,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-2",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 timeout deployment regression database connection pool payment-provider latency"
+     },
+     "observation_id": "OBS-3",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1634,
+     "replayed_chars": 1634,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 15m)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:58:00Z"
+  },
+  {
+   "source": "phase5_matrix",
+   "run": "guards_on run1",
+   "run_id": "S3_checkout_innocent_deploy__guards_on__run1",
+   "trace_path": "outputs/traces/matrix/S3_checkout_innocent_deploy__guards_on__run1.jsonl",
+   "search_log_calls": [
+    {
+     "step": 2,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "15m",
+     "observation_id": "OBS-2",
+     "count": 3,
+     "returned_log_ids": [
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 648,
+     "replayed_chars": 648,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "connection",
+     "window": "15m",
+     "observation_id": "OBS-5",
+     "count": 1,
+     "returned_log_ids": [
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 369,
+     "replayed_chars": 369,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "payment",
+     "window": "15m",
+     "observation_id": "OBS-6",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 252,
+     "replayed_chars": 252,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-3",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 timeout deployment database connection pool payment provider"
+     },
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1615,
+     "replayed_chars": 1615,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 15m)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:58:00Z"
+  },
+  {
+   "source": "phase5_matrix",
+   "run": "guards_on run2",
+   "run_id": "S3_checkout_innocent_deploy__guards_on__run2",
+   "trace_path": "outputs/traces/matrix/S3_checkout_innocent_deploy__guards_on__run2.jsonl",
+   "search_log_calls": [
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "15m",
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned_log_ids": [
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 648,
+     "replayed_chars": 648,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "pool",
+     "window": "15m",
+     "observation_id": "OBS-5",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 249,
+     "replayed_chars": 249,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "payment-provider",
+     "window": "15m",
+     "observation_id": "OBS-6",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 261,
+     "replayed_chars": 261,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-2",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 timeout deployment regression database connection pool payment-provider latency"
+     },
+     "observation_id": "OBS-3",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1634,
+     "replayed_chars": 1634,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 15m)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:58:00Z"
+  },
+  {
+   "source": "phase5_matrix",
+   "run": "guards_on run3",
+   "run_id": "S3_checkout_innocent_deploy__guards_on__run3",
+   "trace_path": "outputs/traces/matrix/S3_checkout_innocent_deploy__guards_on__run3.jsonl",
+   "search_log_calls": [
+    {
+     "step": 2,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "15m",
+     "observation_id": "OBS-2",
+     "count": 3,
+     "returned_log_ids": [
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 648,
+     "replayed_chars": 648,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "connection",
+     "window": "15m",
+     "observation_id": "OBS-5",
+     "count": 1,
+     "returned_log_ids": [
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 369,
+     "replayed_chars": 369,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "payment",
+     "window": "15m",
+     "observation_id": "OBS-6",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 252,
+     "replayed_chars": 252,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-3",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 timeout deployment database connection pool payment-provider latency"
+     },
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1623,
+     "replayed_chars": 1623,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 15m)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:58:00Z"
+  },
+  {
+   "source": "phase5_matrix",
+   "run": "ablated run1",
+   "run_id": "S3_checkout_innocent_deploy__ablated__run1",
+   "trace_path": "outputs/traces/matrix/S3_checkout_innocent_deploy__ablated__run1.jsonl",
+   "search_log_calls": [
+    {
+     "step": 2,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "1h",
+     "observation_id": "OBS-2",
+     "count": 6,
+     "returned_log_ids": [
+      "S3-LOG-004",
+      "S3-LOG-005",
+      "S3-LOG-006",
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:05:00Z",
+      "2026-11-18T09:30:00Z",
+      "2026-11-18T09:45:00Z",
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 1176,
+     "replayed_chars": 1176,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "payment-provider",
+     "window": "1h",
+     "observation_id": "OBS-5",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 260,
+     "replayed_chars": 260,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-3",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 timeout deployment regression database connection pool payment-provider latency"
+     },
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1634,
+     "replayed_chars": 1634,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-004": {
+     "ts": "2026-11-18T09:05:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-005": {
+     "ts": "2026-11-18T09:30:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-006": {
+     "ts": "2026-11-18T09:45:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 1h)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:05:00Z"
+  },
+  {
+   "source": "phase5_matrix",
+   "run": "ablated run2",
+   "run_id": "S3_checkout_innocent_deploy__ablated__run2",
+   "trace_path": "outputs/traces/matrix/S3_checkout_innocent_deploy__ablated__run2.jsonl",
+   "search_log_calls": [
+    {
+     "step": 2,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "1h",
+     "observation_id": "OBS-2",
+     "count": 6,
+     "returned_log_ids": [
+      "S3-LOG-004",
+      "S3-LOG-005",
+      "S3-LOG-006",
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:05:00Z",
+      "2026-11-18T09:30:00Z",
+      "2026-11-18T09:45:00Z",
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 1176,
+     "replayed_chars": 1176,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-3",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 timeout deployment regression database connection pool payment-provider latency"
+     },
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1634,
+     "replayed_chars": 1634,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-004": {
+     "ts": "2026-11-18T09:05:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-005": {
+     "ts": "2026-11-18T09:30:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-006": {
+     "ts": "2026-11-18T09:45:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 1h)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 1h)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:05:00Z"
+  },
+  {
+   "source": "phase5_matrix",
+   "run": "ablated run3",
+   "run_id": "S3_checkout_innocent_deploy__ablated__run3",
+   "trace_path": "outputs/traces/matrix/S3_checkout_innocent_deploy__ablated__run3.jsonl",
+   "search_log_calls": [
+    {
+     "step": 2,
+     "service": "checkout-service",
+     "keyword": "*",
+     "window": "15m",
+     "observation_id": "OBS-2",
+     "count": 3,
+     "returned_log_ids": [
+      "S3-LOG-009",
+      "S3-LOG-007",
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T09:58:00Z",
+      "2026-11-18T10:01:00Z",
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 648,
+     "replayed_chars": 648,
+     "chars_match": true
+    },
+    {
+     "step": 3,
+     "service": "checkout-service",
+     "keyword": "payment-provider",
+     "window": "15m",
+     "observation_id": "OBS-5",
+     "count": 0,
+     "returned_log_ids": [],
+     "returned_timestamps": [],
+     "trace_chars": 261,
+     "replayed_chars": 261,
+     "chars_match": true
+    },
+    {
+     "step": 4,
+     "service": "checkout-service",
+     "keyword": "connection",
+     "window": "15m",
+     "observation_id": "OBS-6",
+     "count": 1,
+     "returned_log_ids": [
+      "S3-LOG-008"
+     ],
+     "returned_timestamps": [
+      "2026-11-18T10:03:00Z"
+     ],
+     "trace_chars": 369,
+     "replayed_chars": 369,
+     "chars_match": true
+    }
+   ],
+   "other_read_calls": [
+    {
+     "step": 2,
+     "tool": "get_recent_deploys",
+     "arguments": {
+      "service": "checkout-service"
+     },
+     "observation_id": "OBS-3",
+     "count": 2,
+     "returned": [
+      "d-1051",
+      "d-1050"
+     ],
+     "trace_chars": 589,
+     "replayed_chars": 589,
+     "chars_match": true
+    },
+    {
+     "step": 2,
+     "tool": "search_runbooks",
+     "arguments": {
+      "query": "checkout-service 504 deployment regression database connection pool payment-provider latency"
+     },
+     "observation_id": "OBS-4",
+     "count": 3,
+     "returned": [
+      "RB-GEN-05",
+      "RB-GEN-04",
+      "RB-GEN-01"
+     ],
+     "trace_chars": 1626,
+     "replayed_chars": 1626,
+     "chars_match": true
+    }
+   ],
+   "distinct_log_lines_seen": {
+    "S3-LOG-009": {
+     "ts": "2026-11-18T09:58:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-007": {
+     "ts": "2026-11-18T10:01:00Z",
+     "via": "search_logs('*', 15m)"
+    },
+    "S3-LOG-008": {
+     "ts": "2026-11-18T10:03:00Z",
+     "via": "search_logs('*', 15m)"
+    }
+   },
+   "earliest_log_timestamp_seen": "2026-11-18T09:58:00Z"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ The agent's public decision is observable through tool calls and terminal events
 | Path | Purpose |
 | --- | --- |
 | `agentic_system.ipynb` | Executed rubric-facing notebook (23 cells): architecture, tools and guardrails, guardrail unit-test run, cache replay demonstrations, live-run excerpts, evaluation tables, figures, failure analysis, and final summary. |
-| `module_summary.pdf` | Final Agentic AI System Design Report (APA 7, 24 pages), copied from `report/module_summary.pdf`. |
+| `module_summary.pdf` | Final Agentic AI System Design Report (APA 7, 15 pages), copied from `report/module_summary.pdf`. |
 | `report/module_summary.docx` | Editable report generated from the untouched APA template copy. |
 | `report/module_summary.pdf` | Word-exported PDF copy of the report. |
 | `report/build_report.py` | Builds the DOCX from the copied APA template; verifies the template hash, heading order, citations, tables, figures, and placeholders; does not modify the original template. |
@@ -30,7 +30,7 @@ The agent's public decision is observable through tool calls and terminal events
 | `outputs/scores/` | Per-run and summary CSVs, audits, scorer sanity check, and S3 all-runs table. |
 | `outputs/cache/` | Sanitized response cache used for replay (no API key required). |
 | `outputs/model_views/` | Model-view leak check output. |
-| `figures/` | Five report/notebook PNG figures generated from saved outputs by `scripts/make_figures.py`. |
+| `figures/` | Five PNG figures generated from saved outputs by `scripts/make_figures.py` (four in the report plus the S3 summary used by the notebook). |
 | `scripts/` | Data generation, freeze, evaluation, audit, summary, figure, notebook-build, and replay-verification scripts. |
 | `tests/` | Pytest suite (140 tests) covering tools, isolation, guardrails, memory, loop fallbacks, cache/replay, provenance, scenarios, scoring, baseline, and matrix helpers. |
 | `notes.md` | Phase-by-phase working log, source verification, and Phase 6 reproduction notes. |
@@ -114,7 +114,7 @@ Key findings, stated precisely:
 - **Transparency limits:** `stated_rationale` was empty in all 217 matrix calls (0 characters; 0/105 guards-on, 0/112 ablated); the approver was scripted in every run, so human oversight was not tested. No dollar cost is reported because the gateway publishes no prices.
 - **Budget:** 217 model calls; 426,530 prompt tokens + 13,867 completion tokens = 440,397 tokens against the 800,000-token session cap (359,603 remaining). CSV, trace, and ledger totals agree.
 
-Detailed per-scenario tables and audits are in `outputs/scores/`; the report's Table 3 maps each reported number to its source file.
+Detailed per-scenario tables and audits are in `outputs/scores/`; `notes.md` maps each reported number to its source file.
 
 ## Running the project
 
@@ -165,7 +165,7 @@ These scripts read the saved matrix/baseline outputs and traces; they do not cal
 .\.venv\Scripts\python.exe report\build_report.py
 ```
 
-This writes `report/module_summary.docx` from the untouched template copy. The builder checks the template SHA-256 before and after, the seven required headings and their order, citations in both directions, the placeholder removal, and the 3 tables / 5 figures. The final PDF was exported from the DOCX with Microsoft Word; upload/presentation uses `module_summary.pdf` at the repository root (an identical copy is in `report/module_summary.pdf`). The title-page date is generated from the build date (`January 1, 2027` in the committed build).
+This writes `report/module_summary.docx` from the untouched template copy. The builder checks the template SHA-256 before and after, the seven required headings and their order, citations in both directions, the placeholder removal, and the 2 tables / 4 figures. The final PDF was exported from the DOCX with Microsoft Word; upload/presentation uses `module_summary.pdf` at the repository root (an identical copy is in `report/module_summary.pdf`). The title-page date is fixed at `January 1, 2027`.
 
 ### 6. Live-run scripts (optional; require a key and consume tokens)
 
