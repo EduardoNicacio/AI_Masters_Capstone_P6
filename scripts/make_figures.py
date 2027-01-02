@@ -56,7 +56,7 @@ def architecture_diagram() -> Path:
     inside its box or gutter.
     """
     fig, ax = plt.subplots(figsize=(6.5, 4.55))
-    ax.set_xlim(0, 132)
+    ax.set_xlim(0, 136)
     ax.set_ylim(0, 103)
     ax.axis("off")
 
@@ -159,11 +159,30 @@ def architecture_diagram() -> Path:
 
     # Arrows and short labels in the gutters.
     arrow((39, 85), (47, 85), "read-only", tx=43, ty=88.5)
-    arrow((85, 88), (93, 88), "tool call", tx=89, ty=91.5)
-    arrow((93, 78), (85, 78), "result", tx=89, ty=74.5)
+    arrow((93, 88), (85, 88), "tool call", tx=89, ty=91.5)
+    arrow((85, 78), (93, 78), "result", tx=89, ty=74.5)
     arrow((66, 70), (66, 63), "terminal call", tx=55.0, ty=66.5)
     arrow((112, 70), (112, 63), "memory", tx=121.5, ty=66.5, style="<|-|>")
     arrow((66, 37), (66, 30), "checked", tx=55.0, ty=33.5)
+
+    # The ReAct loop writes a trace of every step: route around the right and bottom
+    # margins into the trace/evaluation box so no boxes or labels are crossed.
+    connector = [(131, 85), (134, 85), (134, 1.5), (20, 1.5), (20, 4)]
+    ax.plot(
+        [p[0] for p in connector[:-1]],
+        [p[1] for p in connector[:-1]],
+        color="#34506B", linewidth=0.9, solid_joinstyle="miter",
+    )
+    ax.add_patch(
+        FancyArrowPatch(
+            connector[-2], connector[-1], arrowstyle="-|>", mutation_scale=7.5,
+            linewidth=0.9, color="#34506B", shrinkA=0, shrinkB=0,
+        )
+    )
+    ax.text(
+        105, 2.7, "writes trace", ha="center", va="center", fontsize=5.4,
+        color="#34506B", bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.4},
+    )
     return savefig(fig, "architecture.png")
 
 

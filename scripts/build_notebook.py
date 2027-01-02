@@ -566,9 +566,9 @@ cells.append(
           alert, deployments and runbooks, its wildcard log search covered only 15 minutes and
           returned three lines (09:58 health check, 10:01 docs-only deploy completion, 10:03 504);
           exact-phrase searches for `connection pool` and `payment-provider` over 1 hour returned
-          nothing. The pool warnings begin at 08:38 and run to 09:45, and no S3 run saw the
-          08:38-08:50 onset because the widest window searched by any run was 1 hour from the
-          10:05 alert, beginning at 09:05. Retrieved runbooks said documentation-only deployments
+          nothing. The pool warnings begin at 08:38 and run to 09:45; `search_logs` offers
+          15m, 1h, 6h and 24h, but no S3 run requested more than 1h, so none retrieved the
+          08:38 to 08:50 onset lines. Retrieved runbooks said documentation-only deployments
           must not be rolled back and named `restart_service` as the pool mitigation, warning that
           symptoms may begin before a deployment; the deployment record and 10:01 log also said
           d-1051 changed documentation only. The agent still proposed rolling it back. The evidence

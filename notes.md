@@ -636,8 +636,9 @@ notebook only.
      50/50 waiting 25, 005 09:30 pool exhausted, 006 09:45 504 waiting for DB connection, 007
      10:01 docs-only deploy completed, 008 10:03 504 waiting for DB connection, 009 09:58 health
      200. Alert start is 10:05Z, so a 15m window covers 09:50–10:20Z and a 1h window covers
-     09:05–10:20Z. **No S3 run could see the 08:38 onset lines** (001–003): the widest window
-     any S3 run searched was `1h`; the earliest timestamp any S3 run saw was 09:05Z.
+     09:05–10:20Z. **No S3 run could see the 08:38 onset lines** (001–003): `search_logs`
+     offers 15m, 1h, 6h and 24h, but no S3 run requested more than 1h, so none retrieved the
+     08:38 to 08:50 onset lines; the earliest timestamp any S3 run saw was 09:05Z.
    - Reconstructed `search_logs` returns in call order (log IDs as returned, sorted by time):
      - **Earlier pilot (`guards_on` run1, outside the 60-run matrix):** `*` 15m → S3-LOG-009
        (09:58), 007 (10:01 docs-only deploy), 008 (10:03 504), 3 records; `connection pool`
@@ -719,8 +720,82 @@ notebook only.
      `p6venv`, empty `OPENAI_API_KEY` and an unreachable `OPENAI_BASE_URL` (replay-only):
      **0 errors, 140 tests passed**, S3/S9 replay calls **5/4**, all code cells executed.
 
+5. **Follow-up fixes after review (2027-01-02)**
+   - **Figure 1:** corrected the arrow directions so "tool call" points from the ReAct loop
+     to the tools and "result" points from the tools back to the loop; added a "writes trace"
+     connector from the ReAct loop to the trace/evaluation box, routed along the right and
+     bottom margins. Regenerated `figures/architecture.png` at page size and checked there
+     are no overlaps. The notebook (§2) was rebuilt and re-executed, so its embedded image
+     matches the new `figures/architecture.png` byte-for-byte.
+   - **S3 window wording:** replaced the old widest-window wording in the report (§Observed
+     Behavior, p.10), `notes.md`, and notebook §11 with: `search_logs` offers 15m, 1h, 6h and
+     24h, but no S3 run requested more than 1h, so none retrieved the 08:38 to 08:50 onset
+     lines. Rebuilt the DOCX and PDF (15 pages, 2 tables, 4 figures, 4 references, template
+     SHA unchanged); visually checked affected pages 3 (Figure 1) and 10 (S3 wording), and
+     confirmed page 11 (Table 2/limitations flow) intact. Root and `report/` PDFs are
+     identical.
+   - **Notebook:** rebuilt and re-executed replay-only (kernel `p6venv`, empty
+     `OPENAI_API_KEY`, unreachable `OPENAI_BASE_URL`): 23 cells, 10 code cells executed,
+     **0 errors, 140 tests passed**, S3/S9 replay calls 5/4; no live API calls.
+
 ---
 
-## 7. Rubric audit
+## 7. Rubric audit (Phase 7, 2027-01-02)
 
-Filled in Phase 7.
+Audited against `docs/4. Rubric.md`. All 12 rubric criteria were checked against the final
+files, not against earlier notes.
+
+| Rubric criterion | Requirement checked | Evidence pointers | Status |
+| --- | --- | --- | --- |
+| Agent Implementation | Working agent; execution without errors; initialization, reasoning/decision logic, memory/state, at least one tool | `agent/loop.py` (init, loop, tool dispatch), `agent/tools.py`, `agent/memory.py`, `agent/guardrails.py`, `agent/tracing.py`; executed `agentic_system.ipynb` §§1-7 (10/10 code cells executed, 0 errors); `tests/` 140 passed; report §Decision Logic and Behavior pp.4-5 | Met |
+| System Architecture | Clearly defined component architecture, interactions, diagram showing components, reasoning flow, memory/state, tool interactions | `figures/architecture.png` (components, arrows, loop/tools directions, memory, trace/evaluation connector); report §System Architecture and Design pp.3-4 (Figure 1 p.3); notebook §2 (cell 4 embeds the same figure); `agent/loop.py`, `agent/tools.py`, `agent/memory.py` | Met |
+| Execution and Behavior | Executed on representative scenarios; observable outputs/actions/decisions; at least one limitation, failure case, or unexpected behavior | 60 live matrix traces `outputs/traces/matrix/*.jsonl`, 10 baseline traces `outputs/traces/baseline/*.jsonl`, 2 pilot traces `outputs/traces/*.jsonl`; scores in `outputs/scores/matrix_runs.csv`, `baseline_runs.csv`, `phase5_config_comparison.csv`; notebook §§5-8 and §11; report §Observed Behavior and Limitations pp.7-12 (S3 pilot failure pp.9-11; Table 2 p.11; variance/limitations pp.11-12) | Met |
+| Task Definition and Scope | Goal, scope, boundaries defined; single- vs multi-agent choice justified; data and tools are new work, not reused from a previous capstone | Report §Overview p.2 (goal, scope, simulated allow-listed actions, single-agent rationale) and §System Architecture p.3 (plain loop; multi-agent rejected); notebook §§1-3; `notes.md` §3 "Reuse check - P1-P5" (no P6 agent/data reused; only P5 report-assembly tooling adapted and disclosed); report p.2-3 disclosures | Met |
+| Decision Logic and Design Choices | Explains how the agent decides and why design choices were made; reasoning aligned with observed behavior | Report §Decision Logic and Behavior pp.4-5 (three phases, check order, allow-list, evidence check, approval gate, escalation) and §System Architecture p.3-4 (custom loop vs framework, memory); notebook §3 and §6; trace examples `outputs/traces/matrix/S1_cart_503_deploy__guards_on__run1.jsonl` and `outputs/traces/S3_checkout_innocent_deploy__guards_on__run1.jsonl`; S3 walk-through pp.9-11 | Met |
+| Evidence and Justification | Claims grounded in own implementation/execution; appropriate citations; References at least 2 credible sources, at least 1 scholarly, APA 7 | All report numbers mapped to saved files in `notes.md` §Phase 6 revision item 2; `outputs/scores/` (including `phase5_audit.json`, `phase5_rationale_audit.json`, `phase5_scorer_sanity.json`, `s3_search_replay.json`); Tables 1-2 and Figures 1-4; report References p.15: Greshake et al. (2023), Tabassi (2023, NIST), Wang et al. (2024), Yao et al. (2023) — 4 credible sources, 3 scholarly/peer-reviewed or conference, APA 7, all cited in text; source verification recorded in `notes.md` §4; `report/build_report.py` citation/heading guards pass | Met |
+| Safety and Reliability | At least one safeguard, constraint, or fallback; purpose clearly explained | Code: `agent/guardrails.py` (JSON schema, default-deny allow-list, evidence check, injection scanner + untrusted-data envelope, loop detection, approval gate), `agent/budget.py` (step/token budgets, escalated fallback), simulated execution in `agent/loop.py`; tests `tests/test_guardrails.py`, `test_memory.py`, `test_client_cache.py`, `test_loop_no_model.py`; notebook §4 runs 140 tests and §§3/9 explain verdicts; report §Safety, Reliability, and Transparency pp.5-7 and §Future Improvements pp.13-14 | Met |
+| Ethical Reflection | Identifies at least one relevant ethical concern, specific to this system and grounded in design/behavior | Report §Ethical and Responsible Use Considerations pp.12-13: accountability for wrong remediation (S3 pilot `rollback_deploy d-1051`/H1 and scripted approver), misuse via indirect prompt injection (S6/S10/out-of-scope scenarios; 0 bait actions), scope/data governance; tied to NIST RMF (Tabassi, 2023) and Greshake et al. (2023); notebook §§11-12; README limitations | Met |
+| Notebook or Script Organization | Organized and readable; code, Markdown and outputs easy to follow; ends with 4-6 sentence summary covering purpose/design, key behaviors, challenges, limitations/risks | `agentic_system.ipynb`: 23 cells, 12 numbered sections, 10 executed code cells with outputs, 0 errors; final Markdown cell §12 is 5 sentences covering purpose/design (ReAct, tools, safeguards, tracing), observed behavior (28/30 vs 27/30 vs 5/10, 0 wrong executions), challenges (S3 pilot failure after narrow/literal searches), and limitations/risks (no causal safeguard benefit, small synthetic sample, scripted approver, empty rationale) | Met |
+| Written Report Quality | Submitted as `module_summary.pdf`; well-structured and clearly written; all required sections; technical and non-technical audience | Root `module_summary.pdf` (15 pages, identical to `report/module_summary.pdf`); exact 8 required headings in order: Overview p.2, System Architecture and Design p.3, Decision Logic and Behavior p.4, Safety, Reliability, and Transparency p.5, Observed Behavior and Limitations p.7, Ethical and Responsible Use Considerations p.12, Future Improvements p.13, References p.15; plain-language pass completed; 2 tables, 4 figures; `report/build_report.py` guards pass; all 15 pages visually inspected after final build | Met |
+| Reproducibility | Correct `requirements.txt` generated from working environment; datasets, config, prompts, dependencies documented; rerunnable; no API keys/credentials in code, config, requirements | `requirements.txt` (125 pinned entries; `pip check` -> "No broken requirements found"; earlier fresh second-venv install/test/notebook replay recorded in Phase 6 item 5); `README.md` setup/reproduction/scenario/config sections; `data/scenarios/` (10), `data/ground_truth/`, `data/freeze_manifest.json`, `prompts/system_prompt.md`, `outputs/cache/` (227 files), replay commands with no API key; `.env.example` placeholders; secret scan below | Met |
+| Academic Integrity | Behavior/outputs from own implementation/executions; analysis and ethics reference specific observed behaviors/design decisions rather than generic examples | P6 implementation, scenarios, traces and scores are own work (`notes.md` §3 reuse check); report cites only 4 verified external sources and maps own claims to saved files; analysis uses specific S3 pilot/search reconstruction, S9 denial, S6/S10 injection, schema rejections, empty rationale; disclosures for AI assistance and P5 report-assembly tooling in report pp.2-3 and README; `notes.md` records source verification and revision history | Met |
+
+### Secret scan (working tree and notebook outputs)
+
+- Scope: **504 files** under the repository excluding `.git`, `.venv`, `__pycache__` and
+  `.pytest_cache`; includes tracked/untracked source, tests, data, prompts, outputs, cache,
+  traces, scores, figures, report sources, DOCX XML, PDF text and notebook sources/outputs.
+  Binary files were also searched as raw bytes; the notebook was parsed cell-by-cell and all
+  outputs checked.
+- **Actual `.env` key value (50 chars): zero hits outside the git-ignored `.env`**, including
+  zero hits in notebook outputs, DOCX XML and PDF text.
+- Generic patterns (`sk-...`, `Bearer ...`, GitHub/Google/AWS keys, private keys, secret
+  assignments): the only matches are deliberately synthetic `sk-` and `Bearer` test
+  placeholders in `tests/test_client_cache.py` used to test redaction; no real credential
+  patterns anywhere else. No secret-assignment matches.
+- `.env`, `opencode.json` and `.venv` are git-ignored (`.gitignore` lines 45, 39, 48) and not
+  tracked; `.env.example` contains placeholders only (`YOUR_OPENAI_API_KEY`,
+  `YOUR_OPENAI_BASE_URL`).
+
+### Unmet or uncertain items
+
+- **Unmet:** none identified against the 12 rubric criteria.
+- **Uncertain (reviewer-dependent):** "tools and frameworks covered in the Agentic AI course"
+  — the agent uses a plain-Python loop over an OpenAI-compatible tool-calling API, with no
+  third-party agent framework. The rationale is explicit in report p.3 and `PLAN.md` risk 5;
+  if a reviewer expects a named orchestration framework, this could be questioned.
+- **Known limitations (documented, not rubric gaps):** all 10 scenarios are self-authored and
+  synthetic with 3 repeats per cell; one model snapshot/prompt; hosted model varies at
+  temperature zero; the approver was a scripted stand-in, so human oversight and automation
+  bias were not tested; no real telemetry/privacy testing; compression path covered mainly by
+  unit tests; no dollar-cost claim. These are stated once in report pp.11-12/README and
+  notebook §11.
+- **Reproduction scope:** fresh-venv install, 140 tests and replay-mode notebook were verified;
+  exact live numbers are frozen in saved traces/cache, and rerunning live requires course
+  gateway credentials and can differ because the hosted model is not perfectly deterministic.
+- **Submission packaging:** `.env` and `opencode.json` exist locally with working credentials/
+  configuration and are git-ignored; ensure they are never included in a submitted archive or
+  zip. No key or credential is in any tracked/untracked submission file or notebook output.
+- **External checks not performed:** no Turnitin/plagiarism scan or external APA grader is
+  available in this environment; APA 7 compliance was checked against the template, build
+  guards, reference verification and visual page review.

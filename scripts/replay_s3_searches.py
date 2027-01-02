@@ -15,8 +15,9 @@ Verified findings recorded in notes.md:
 1. The failed pilot run saw only three log lines (health check 09:58, docs-only
    deploy 10:01, one 504 10:03); its "connection pool" and "payment-provider"
    searches returned zero records.
-2. No S3 run ever saw the 08:38 pool-onset lines: the widest window any S3 run
-   searched was 1h, which reaches back only to 09:05.
+2. No S3 run ever saw the 08:38 pool-onset lines: search_logs offers 15m, 1h, 6h
+   and 24h, but no S3 run requested more than 1h, so none retrieved the onset
+   lines (earliest timestamp seen was 09:05).
 
 Run:  .venv\\Scripts\\python.exe scripts\\replay_s3_searches.py
 """
